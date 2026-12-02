@@ -1,0 +1,46 @@
+---
+import data from '../data/conference.json';
+---
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">14 years of FBL conferences</h2>
+        <p class="section-lead">Proceedings, programmes and photos from previous editions.</p>
+      </div>
+      <a href="/past-conferences" class="link-arrow">All past conferences →</a>
+    </div>
+
+    <div class="editions">
+      {data.pastEditions.map((e) => (
+        <a href={e.link} class="edition">
+          {e.image
+            ? <img src={e.image} alt={`Photo from the ${e.name}`} loading="lazy" />
+            : <div class="placeholder photo">[Best photo from this edition]</div>}
+          <div class="edition-body">
+            <div>
+              <div class="edition-name">{e.name}</div>
+              <div class="edition-meta">{e.year} · Proceedings · Gallery</div>
+            </div>
+            <span class="view">View →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .editions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+  .edition {
+    text-decoration: none; color: var(--text); border: 1px solid var(--line);
+    border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+    transition: box-shadow .15s;
+  }
+  .edition:hover { box-shadow: 0 8px 24px rgba(20, 42, 92, 0.08); }
+  .edition img, .photo { width: 100%; height: 230px; object-fit: cover; }
+  .edition-body { padding: 22px 24px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .edition-name { font-family: var(--serif); font-size: 21px; font-weight: 600; color: var(--navy-dark); }
+  .edition-meta { color: var(--muted); font-size: 15px; }
+  .view { font-weight: 600; color: var(--navy); white-space: nowrap; }
+</style>

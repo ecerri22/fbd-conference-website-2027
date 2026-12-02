@@ -1,0 +1,32 @@
+---
+import data from '../data/conference.json';
+---
+<section class="partners">
+  <div class="container">
+    <div class="partners-head">In partnership with</div>
+    <div class="partners-grid">
+      {data.partners.map((p) => (
+        <div class="partner">
+          {p.logo
+            ? <img src={p.logo} alt={p.name} loading="lazy" />
+            : <span>[{p.name} logo]</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .partners { border-top: 1px solid var(--line); padding: 64px 0 80px; }
+  .partners-head {
+    text-align: center; font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--muted); margin-bottom: 28px;
+  }
+  .partners-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+  .partner {
+    height: 96px; display: flex; align-items: center; justify-content: center; text-align: center;
+    padding: 8px 12px; font-size: 14px; font-weight: 600; color: var(--muted);
+  }
+  .partner:has(span) { border: 1px dashed #CBD0E2; border-radius: 8px; }
+  .partner img { max-height: 80px; width: auto; object-fit: contain; }
+</style>

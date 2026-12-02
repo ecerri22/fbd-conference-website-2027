@@ -1,0 +1,60 @@
+/* ===== Colors & fonts (taken from the FBD logo) ===== */
+:root {
+  --navy-dark: #142A5C;
+  --navy: #213E85;
+  --lavender: #EEF0F9;
+  --lavender-line: #DDE1F3;
+  --soft: #F7F8FC;
+  --line: #E3E6EF;
+  --text: #1A1F2E;
+  --text-2: #3B4256;
+  --muted: #5B6275;
+  --number: #8A93B8;
+  --serif: 'Source Serif 4', Georgia, serif;
+  --sans: 'Source Sans 3', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--text);
+  background: #fff;
+  line-height: 1.5;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--navy); }
+a:hover { color: var(--navy-dark); }
+h1, h2, h3 { font-family: var(--serif); color: var(--navy-dark); font-weight: 600; margin: 0; }
+
+/* ===== Layout helpers ===== */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+.section { padding: clamp(56px, 8vw, 88px) 0; }
+.section-title { font-size: clamp(28px, 4vw, 38px); margin-bottom: 8px; }
+.section-lead { margin: 0 0 36px; color: var(--muted); font-size: 17px; }
+.section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: flex-end; gap: 16px; margin-bottom: 36px;
+}
+.section-head .section-lead { margin: 0; }
+.link-arrow { font-weight: 600; text-decoration: none; }
+.link-arrow:hover { text-decoration: underline; }
+
+/* ===== Buttons ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 14px 26px; border-radius: 6px;
+  font-weight: 600; font-size: 16px; text-decoration: none;
+  border: 1.5px solid var(--navy); transition: background .15s, color .15s;
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--navy-dark); color: #fff; }
+.btn-outline { background: #fff; color: var(--navy); }
+.btn-outline:hover { background: var(--lavender); }
+
+/* ===== Placeholder boxes (until real photos/logos are added) ===== */
+.placeholder {
+  background: var(--lavender-line); color: #4A5585; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; text-align: center; padding: 12px;
+}

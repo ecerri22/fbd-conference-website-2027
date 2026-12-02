@@ -1,0 +1,45 @@
+---
+import data from '../data/conference.json';
+---
+<section class="section dates-section">
+  <div class="container">
+    <h2 class="section-title">Important dates</h2>
+    <p class="section-lead">Key milestones for authors and participants.</p>
+    <ol class="timeline">
+      {data.importantDates.map((d) => (
+        <li class={d.current ? 'current' : ''}>
+          <div class="track"><span class="dot"></span><span class="bar"></span></div>
+          <span class="date">{d.date}</span>
+          <span class="label">{d.label}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .dates-section { padding-bottom: 24px; }
+  .timeline {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .timeline li { display: flex; flex-direction: column; gap: 10px; padding-right: 24px; }
+  .track { display: flex; align-items: center; }
+  .dot { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--navy); flex: none; }
+  .current .dot { background: var(--navy); }
+  .bar { flex: 1; height: 2px; background: var(--lavender-line); }
+  .date { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--navy-dark); }
+  .label { color: var(--text-2); font-size: 16px; }
+
+  /* Tablet: 2 per row. Phone: vertical timeline */
+  @media (max-width: 900px) {
+    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+  }
+  @media (max-width: 560px) {
+    .timeline { grid-template-columns: 1fr; row-gap: 0; border-left: 2px solid var(--lavender-line); margin-left: 7px; }
+    .timeline li { padding: 0 0 24px 24px; position: relative; gap: 2px; }
+    .track { position: absolute; left: -9px; top: 8px; }
+    .bar { display: none; }
+    .date { font-size: 22px; }
+  }
+</style>

@@ -1,0 +1,148 @@
+{
+  "edition": "14th",
+  "title": "AI Era: Rethinking Markets, Management and Legal Frameworks",
+  "welcome": "[One-sentence welcome: who the conference is for and what it brings together.]",
+  "date": "17 April 2027",
+  "format": "Hybrid · in person & online",
+  "venue": "Faculty of Business and Law, Elbasan",
+  "nextDeadline": { "label": "Abstract deadline", "date": "31 January 2027" },
+  "agendaPdf": "",
+
+  "importantDates": [
+    { "date": "31 Jan 2027", "label": "Abstract submission", "current": true },
+    { "date": "22 Mar 2027", "label": "Full paper submission" },
+    { "date": "7 Apr 2027", "label": "Acceptance notification" },
+    { "date": "17 Apr 2027", "label": "Conference day" }
+  ],
+
+  "tracks": [
+    {
+      "title": "Artificial Intelligence, Economic Transformation and Market Dynamics",
+      "topics": [
+        "AI and economic growth in emerging European economies",
+        "Productivity, competitiveness and economic transformation",
+        "AI-driven market structures and competition",
+        "Digital economy and algorithmic markets",
+        "AI, public policy and economic development",
+        "Labour market transformation and human capital",
+        "Regional development and economic resilience"
+      ]
+    },
+    {
+      "title": "Business Management, Entrepreneurship and Digital Innovation",
+      "topics": [
+        "AI-driven strategic management and decision-making",
+        "Digital leadership and organizational transformation",
+        "Innovation ecosystems and technology-driven entrepreneurship",
+        "AI adoption and digital transformation in SMEs",
+        "Human–AI collaboration and human resource management",
+        "Business analytics and operational efficiency",
+        "Organizational resilience and responsible business practices"
+      ]
+    },
+    {
+      "title": "Marketing, Consumer Behaviour and Digital Markets",
+      "topics": [
+        "AI-driven marketing strategies and digital communication",
+        "Consumer behaviour and customer experience",
+        "Marketing analytics and predictive modelling",
+        "E-commerce, digital platforms and emerging business models",
+        "Generative AI, personalization and consumer trust",
+        "Green marketing and sustainable consumption"
+      ]
+    },
+    {
+      "title": "Finance, Banking and Investment in the AI Era",
+      "topics": [
+        "FinTech, digital banking and financial innovation",
+        "AI in financial markets and investment management",
+        "Corporate finance and predictive financial planning",
+        "Credit risk, financial stability and risk management",
+        "Digital payments, financial inclusion and access to finance",
+        "Sustainable finance and green investment",
+        "Public finance, fiscal policy and financial security"
+      ]
+    },
+    {
+      "title": "Accounting, Auditing and Corporate Reporting",
+      "topics": [
+        "Digital transformation and automation in accounting",
+        "AI-driven financial reporting and accounting standards",
+        "Intelligent auditing, audit quality and internal controls",
+        "Management accounting and cost optimization",
+        "Sustainability accounting and ESG reporting",
+        "AI in taxation, compliance and fraud detection",
+        "Professional ethics and the future of accounting and auditing"
+      ]
+    },
+    {
+      "title": "AI Governance, European Policies and Regulatory Frameworks",
+      "topics": [
+        "European and international legal frameworks for AI",
+        "EU AI regulation and national legal approximation",
+        "Fundamental rights, equality and non-discrimination",
+        "Data protection, privacy and intellectual property rights",
+        "AI in public administration and public services",
+        "Constitutional safeguards and democratic processes",
+        "Ethical governance, accountability and technical standards"
+      ]
+    },
+    {
+      "title": "AI, Private, Commercial and Labour Law",
+      "topics": [
+        "Civil liability and accountability for AI systems",
+        "Smart contracts and automated transactions",
+        "Corporate governance and directors' responsibilities",
+        "Competition law and consumer protection",
+        "Labour law, algorithmic management and workers' rights",
+        "Personality rights and digital identity protection",
+        "Cross-border disputes and sector-specific legal challenges"
+      ]
+    },
+    {
+      "title": "Artificial Intelligence and Criminal Justice",
+      "topics": [
+        "Criminal liability in AI-related offences",
+        "Digital evidence and AI-generated content",
+        "Algorithmic risk assessment and crime prevention",
+        "Cybercrime, digital fraud and identity theft",
+        "Biometric recognition, surveillance and fundamental rights",
+        "AI in judicial proceedings and fair trial guarantees"
+      ]
+    },
+    {
+      "title": "AI, Society, Education and Sustainable Development",
+      "topics": [
+        "AI and sustainable development",
+        "Environmental protection, green technologies and climate action",
+        "AI in education, research and academic integrity",
+        "Digital skills and the future of work",
+        "Gender equality, social inclusion and digital opportunities",
+        "AI applications in healthcare, agriculture and other sectors",
+        "Ethical and societal implications of emerging technologies"
+      ]
+    }
+  ],
+
+  "pastEditions": [
+    { "name": "13th FBL Conference", "year": "[Year]", "image": "", "link": "/past-conferences" },
+    { "name": "12th FBL Conference", "year": "[Year]", "image": "", "link": "/past-conferences" }
+  ],
+
+  "partners": [
+    { "name": "CIT", "logo": "" },
+    { "name": "SWU", "logo": "" },
+    { "name": "UAMD", "logo": "" },
+    { "name": "University of Tetova", "logo": "" },
+    { "name": "EIT RawMaterials", "logo": "" },
+    { "name": "EMN", "logo": "" }
+  ],
+
+  "contact": {
+    "email": "[conference email]",
+    "phone": "[phone]",
+    "facebook": "#",
+    "linkedin": "#",
+    "instagram": "#"
+  }
+}

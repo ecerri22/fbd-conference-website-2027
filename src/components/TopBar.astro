@@ -1,0 +1,23 @@
+---
+// Thin dark bar above the header.
+---
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span>Faculty of Business and Law · University of Elbasan “Aleksandër Xhuvani”</span>
+    <span class="lang">
+      <a href="/" class="active">EN</a>
+      <a href="#">SQ</a>
+    </span>
+  </div>
+</div>
+
+<style>
+  .topbar { background: var(--navy-dark); color: #C9D1EC; font-size: 13px; }
+  .topbar-inner {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px;
+    padding-top: 8px; padding-bottom: 8px;
+  }
+  .lang { display: flex; gap: 16px; }
+  .lang a { color: #C9D1EC; text-decoration: none; }
+  .lang a.active { color: #fff; font-weight: 600; }
+</style>

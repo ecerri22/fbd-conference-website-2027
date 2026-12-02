@@ -1,0 +1,45 @@
+---
+import data from '../data/conference.json';
+const { contact } = data;
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <span class="footer-logo"><img src="/images/logo-mark.png" alt="" width="64" height="50" /></span>
+      <div>
+        <div class="footer-name">FBL International Conference</div>
+        <div>Faculty of Business and Law, University of Elbasan, Albania</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Contact</span>
+      <span>{contact.email}</span>
+      <span>{contact.phone}</span>
+    </div>
+    <div class="footer-col">
+      <span class="footer-head">Follow</span>
+      <a href={contact.facebook}>Facebook</a>
+      <a href={contact.linkedin}>LinkedIn</a>
+      <a href={contact.instagram}>Instagram</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">© {year} Faculty of Business and Law, University of Elbasan</div>
+</footer>
+
+<style>
+  .footer { background: var(--navy-dark); color: #C9D1EC; }
+  .footer-inner {
+    display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between;
+    padding-top: 56px; padding-bottom: 40px;
+  }
+  .footer-brand { display: flex; gap: 16px; align-items: center; max-width: 440px; line-height: 1.5; }
+  .footer-logo { background: #fff; border-radius: 8px; padding: 8px; flex: none; }
+  .footer-logo img { width: 64px; height: auto; }
+  .footer-name { font-family: var(--serif); color: #fff; font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .footer-col { display: flex; flex-direction: column; gap: 8px; }
+  .footer-head { color: #fff; font-weight: 700; }
+  .footer a { color: #C9D1EC; }
+  .footer a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid #2B3F75; padding-top: 20px; padding-bottom: 32px; font-size: 13px; }
+</style>
