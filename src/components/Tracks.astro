@@ -2,6 +2,7 @@
 // Two columns: intro on the left, accordion of tracks on the right.
 // The accordion uses the browser's built-in <details>, so it works without JavaScript.
 import data from '../data/conference.json';
+import { url } from '../lib/url';
 const { tracksSection: t } = data;
 ---
 <section class="section tracks-section" id="tracks">
@@ -10,7 +11,7 @@ const { tracksSection: t } = data;
       <span class="eyebrow">{t.eyebrow}</span>
       <h2 class="section-title">{t.title}</h2>
       <p class="text">{t.text}</p>
-      <a href={t.button.href} class="btn btn-primary">{t.button.label}</a>
+      <a href={url(t.button.href)} class="btn btn-primary">{t.button.label}</a>
     </div>
 
     <div class="accordion">

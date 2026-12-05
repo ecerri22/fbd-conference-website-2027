@@ -4,6 +4,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import page from '../data/authors.json';
+import { url } from '../lib/url';
 
 const ins = page.instructions;
 const dl = page.deadlines;
@@ -22,7 +23,7 @@ const dl = page.deadlines;
           <h2 class="section-title">{ins.title}</h2>
           <p class="section-lead">{ins.subtitle}</p>
         </div>
-        <a href={ins.template.file} class="btn btn-primary" download>{ins.template.label}</a>
+        <a href={url(ins.template.file)} class="btn btn-primary" download>{ins.template.label}</a>
       </div>
 
       <dl class="rules">
@@ -70,7 +71,7 @@ const dl = page.deadlines;
                   <dd>
                     {it.text}
                     {it.email && <> <a href={`mailto:${it.email}`}>{it.email}</a></>}
-                    {it.link && <><br /><a href={it.link.href} class="link-arrow" download>{it.link.label} →</a></>}
+                    {it.link && <><br /><a href={url(it.link.href)} class="link-arrow" download>{it.link.label} →</a></>}
                   </dd>
                 </div>
               ))}

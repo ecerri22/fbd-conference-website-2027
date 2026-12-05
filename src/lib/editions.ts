@@ -3,6 +3,7 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { url } from './url';
 
 const photoFiles = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/gallery/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}',
@@ -48,7 +49,7 @@ export async function getEditions(): Promise<Edition[]> {
     .map((entry) => {
       const photos = photosFor(entry);
       const cover = photos.find((p) => p.file === entry.data.cover) ?? photos[0];
-      return { ...entry, photos, cover: cover?.src, url: `/past-conferences/${entry.id}` };
+      return { ...entry, photos, cover: cover?.src, url: url(`/past-conferences/${entry.id}`) };
     });
 }
 
@@ -79,7 +80,7 @@ export function speakerPhoto(editionId: string, file: string): ImageMetadata | u
 
 /** Public URL of a document listed in an edition's JSON (PDFs live in public/documents/<edition>/). */
 export function documentUrl(editionId: string, file: string) {
-  return file ? `/documents/${editionId}/${file}` : '';
+  return file ? url(`/documents/${editionId}/${file}`) : '';
 }
 
 /** Large WebP version of a photo for the lightbox (never upscaled). */

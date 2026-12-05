@@ -1,14 +1,15 @@
 ---
 // The main navigation. Menu labels and links live in src/data/conference.json → "site.menu".
 import data from '../data/conference.json';
+import { url, isCurrent } from '../lib/url';
 const { site } = data;
 const current = Astro.url.pathname;
 ---
 <header class="header">
   <div class="container header-inner">
-    <a href="/" class="brand">
+    <a href={url('/')} class="brand">
       <span class="brand-logo">
-        <img src="/images/logo-mark.png" alt={site.logoAlt} width="40" height="31" />
+        <img src={url('/images/logo-mark.png')} alt={site.logoAlt} width="40" height="31" />
       </span>
       <span class="brand-name">{site.name}</span>
     </a>
@@ -24,9 +25,9 @@ const current = Astro.url.pathname;
 
     <nav id="main-nav" class="nav" aria-label="Main">
       {site.menu.map((item) => (
-        <a href={item.href} class={current.startsWith(item.href) ? 'active' : ''}>{item.label}</a>
+        <a href={url(item.href)} class={isCurrent(current, item.href) ? 'active' : ''}>{item.label}</a>
       ))}
-      <a href={site.submitLink} class="btn btn-white nav-cta">{site.submitLabel}</a>
+      <a href={url(site.submitLink)} class="btn btn-white nav-cta">{site.submitLabel}</a>
     </nav>
   </div>
 </header>

@@ -5,6 +5,7 @@
 import { Image } from 'astro:assets';
 import data from '../data/conference.json';
 import { getEditions, galleryPhoto } from '../lib/editions';
+import { url } from '../lib/url';
 const { gallerySection: g } = data;
 import type { ImageMetadata } from 'astro';
 
@@ -28,7 +29,7 @@ const tiles: Tile[] = [...big.slice(0, 1), ...small.slice(0, 2), ...big.slice(1)
         <h2 class="section-title">{g.title}</h2>
         <p class="section-lead">{g.lead}</p>
       </div>
-      <a href={g.button.href} class="btn btn-primary head-btn">{g.button.label}</a>
+      <a href={url(g.button.href)} class="btn btn-primary head-btn">{g.button.label}</a>
     </div>
 
     <div class="mosaic">
@@ -54,7 +55,7 @@ const tiles: Tile[] = [...big.slice(0, 1), ...small.slice(0, 2), ...big.slice(1)
     </div>
 
     <div class="foot-btn">
-      <a href={g.button.href} class="btn btn-primary">{g.button.label}</a>
+      <a href={url(g.button.href)} class="btn btn-primary">{g.button.label}</a>
     </div>
   </div>
 </section>

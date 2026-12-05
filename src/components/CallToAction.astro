@@ -1,6 +1,7 @@
 ---
 // Rounded blue call-to-action box. Text: conference.json → "cta".
 import data from '../data/conference.json';
+import { url } from '../lib/url';
 const { cta } = data;
 ---
 <section class="cta-section">
@@ -10,7 +11,7 @@ const { cta } = data;
         <h2>{cta.title}</h2>
         <p>{cta.text}</p>
       </div>
-      <a href={cta.button.href} class="btn btn-accent">{cta.button.label}</a>
+      <a href={url(cta.button.href)} class="btn btn-accent">{cta.button.label}</a>
     </div>
   </div>
 </section>

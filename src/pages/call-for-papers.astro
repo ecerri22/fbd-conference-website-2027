@@ -6,13 +6,14 @@ import PageHero from '../components/PageHero.astro';
 import page from '../data/call-for-papers.json';
 import data from '../data/conference.json';
 import authors from '../data/authors.json';
+import { url } from '../lib/url';
 
 const t = page.topics;
 ---
 <Layout title={page.title}>
   <PageHero title={page.title} lead={page.lead}>
     <div class="actions">
-      <a href={page.download.file} class="btn btn-accent" download>{page.download.label}</a>
+      <a href={url(page.download.file)} class="btn btn-accent" download>{page.download.label}</a>
     </div>
   </PageHero>
 
@@ -37,7 +38,7 @@ const t = page.topics;
       </ol>
 
       <div class="next">
-        {authors.nav.map((n) => <a href={`/authors${n.href}`} class="btn btn-outline">{n.label} →</a>)}
+        {authors.nav.map((n) => <a href={url(`/authors${n.href}`)} class="btn btn-outline">{n.label} →</a>)}
       </div>
     </div>
   </section>

@@ -10,6 +10,7 @@
 import { getImage } from 'astro:assets';
 import data from '../data/conference.json';
 import { galleryPhoto } from '../lib/editions';
+import { url } from '../lib/url';
 const { hero, nextDeadline } = data;
 const cd = hero.countdown;
 
@@ -69,8 +70,8 @@ function countdownText(now: Date) {
       <p class="welcome">{data.welcome}</p>
 
       <div class="hero-actions">
-        <a href={hero.primaryButton.href} class="btn btn-accent">{hero.primaryButton.label}</a>
-        <a href={hero.secondaryButton.href} class="btn btn-ghost">{hero.secondaryButton.label}</a>
+        <a href={url(hero.primaryButton.href)} class="btn btn-accent">{hero.primaryButton.label}</a>
+        <a href={url(hero.secondaryButton.href)} class="btn btn-ghost">{hero.secondaryButton.label}</a>
       </div>
     </div>
 

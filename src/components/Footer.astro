@@ -1,5 +1,6 @@
 ---
 import data from '../data/conference.json';
+import { url } from '../lib/url';
 const { contact, site } = data;
 const f = site.footer;
 const year = new Date().getFullYear();
@@ -7,7 +8,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <span class="footer-logo"><img src="/images/logo-mark.png" alt="" width="52" height="40" /></span>
+      <span class="footer-logo"><img src={url('/images/logo-mark.png')} alt="" width="52" height="40" /></span>
       <div>
         <div class="footer-name">{site.name}</div>
         <div>{f.address}</div>

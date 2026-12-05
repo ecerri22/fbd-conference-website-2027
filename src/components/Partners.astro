@@ -1,5 +1,6 @@
 ---
 import data from '../data/conference.json';
+import { url } from '../lib/url';
 ---
 <section class="partners">
   <div class="container">
@@ -8,7 +9,7 @@ import data from '../data/conference.json';
       {data.partners.map((p) => (
         <div class="partner">
           {p.logo
-            ? <img src={p.logo} alt={p.name} loading="lazy" />
+            ? <img src={url(p.logo)} alt={p.name} loading="lazy" />
             : <span>[{p.name} logo]</span>}
         </div>
       ))}

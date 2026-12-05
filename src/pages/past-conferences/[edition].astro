@@ -10,6 +10,7 @@ import CommitteeList from '../../components/CommitteeList.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import data from '../../data/conference.json';
 import { getEditions, documentUrl, speakerPhoto, type Edition } from '../../lib/editions';
+import { url } from '../../lib/url';
 
 export async function getStaticPaths() {
   const editions = await getEditions();
@@ -127,7 +128,7 @@ const ss = e.specialSession;
           </div>
           {ss.logos.length > 0 && (
             <ul class="logos">
-              {ss.logos.map((l) => <li><img src={l.logo} alt={l.name} loading="lazy" /></li>)}
+              {ss.logos.map((l) => <li><img src={url(l.logo)} alt={l.name} loading="lazy" /></li>)}
             </ul>
           )}
         </div>
@@ -151,7 +152,7 @@ const ss = e.specialSession;
           <h2 class="section-title">{t.photosTitle}</h2>
           {edition.photos.length === 0 && <p class="section-lead">{t.noPhotos}</p>}
         </div>
-        {edition.photos.length > 0 && <a href={`/gallery?edition=${edition.id}`} class="link-arrow">{t.galleryLink}</a>}
+        {edition.photos.length > 0 && <a href={url(`/gallery?edition=${edition.id}`)} class="link-arrow">{t.galleryLink}</a>}
       </div>
       {edition.photos.length > 0 && <PhotoGrid photos={edition.photos} />}
     </div>

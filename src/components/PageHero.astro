@@ -1,6 +1,7 @@
 ---
 // Navy title band for inner pages (same look as the homepage hero, but compact).
 import data from '../data/conference.json';
+import { url } from '../lib/url';
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ const trail = [{ label: data.editionPage.home, href: '/' }, ...crumbs];
   <div class="container">
     <nav class="crumbs" aria-label="Breadcrumb">
       <ol>
-        {trail.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        {trail.map((c) => <li><a href={url(c.href)}>{c.label}</a></li>)}
         <li aria-current="page">{title}</li>
       </ol>
     </nav>
