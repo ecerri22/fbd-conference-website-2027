@@ -1,9 +1,37 @@
 ---
 // Navy hero: badges, title, welcome text, buttons and a 3-photo collage.
 // All text lives in src/data/conference.json → "hero" (plus title/welcome/nextDeadline).
+//
+// Photos: three frames, each with its own set ("pool") of photos in conference.json → hero.photos.
+// "image" is a path inside src/assets/gallery/, e.g. "13th/photo26.jpg".
+// Each visit starts with a random photo in every frame; then the frames crossfade to the next photo
+// on their own timers (hero.photoChangeSeconds), so they never all change at once.
+// Only the photo on screen is downloaded; the next one loads just before it fades in.
+import { getImage } from 'astro:assets';
 import data from '../data/conference.json';
+import { galleryPhoto } from '../lib/editions';
 const { hero, nextDeadline } = data;
 const cd = hero.countdown;
+
+// The photos are landscape (3:2) but the frames are taller, so each photo is cropped and shown
+// wider than its frame: the tall one needs ≈ 1.5 × 460px = 700px of image, the small ones ≈ 400px.
+const frameSizes = [
+  { widths: [700, 1050, 1400], sizes: '700px' },
+  { widths: [400, 700, 1000], sizes: '400px' },
+  { widths: [400, 700, 1000], sizes: '400px' },
+];
+const frames = await Promise.all(
+  hero.photos.map(async (slot, i) => {
+    const size = frameSizes[i] ?? frameSizes[1];
+    const pool = await Promise.all(
+      slot.pool.map(async (p) => {
+        const img = await getImage({ src: galleryPhoto(p.image)!, ...size, format: 'webp', quality: 82 });
+        return { alt: p.alt, src: img.src, srcset: img.srcSet.attribute, sizes: size.sizes };
+      }),
+    );
+    return { placeholder: slot.placeholder, pool, seconds: hero.photoChangeSeconds[i] ?? 11 };
+  }),
+);
 
 // Days left until the abstract deadline (calendar days). Rendered at build time,
 // then refreshed in the visitor's browser by the script below.
@@ -47,14 +75,32 @@ function countdownText(now: Date) {
     </div>
 
     <div class="collage">
-      {hero.photos.map((p, i) => (
-        <div class={i === 0 ? 'photo tall' : 'photo'}>
-          {p.image
-            ? <img src={p.image} alt={p.alt} loading={i === 0 ? 'eager' : 'lazy'} />
-            : <span>{p.placeholder}</span>}
+      {frames.map((f, i) => (
+        <div class={i === 0 ? 'photo tall' : 'photo'} data-frame data-seconds={f.seconds}>
+          {f.pool.length === 0 && <span>{f.placeholder}</span>}
+          {f.pool.map((p, j) => (
+            // No src yet: the script below picks which photo to load. Without JavaScript the
+            // first photo of each frame is shown (the <noscript> copy).
+            <img class="slide" alt={p.alt} data-src={p.src} data-srcset={p.srcset} sizes={p.sizes} decoding="async" data-index={j} />
+          ))}
+          {f.pool[0] && (
+            <noscript><img class="slide active" src={f.pool[0].src} srcset={f.pool[0].srcset} sizes={f.pool[0].sizes} alt={f.pool[0].alt} /></noscript>
+          )}
         </div>
       ))}
     </div>
+    <script is:inline>
+      // Runs right away (before the page is shown): a random starting photo in each frame.
+      document.querySelectorAll('[data-frame]').forEach(function (frame, i) {
+        var slides = frame.querySelectorAll('.slide[data-src]');
+        if (!slides.length) return;
+        var img = slides[Math.floor(Math.random() * slides.length)];
+        if (i === 0) img.setAttribute('fetchpriority', 'high');
+        img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        img.classList.add('active');
+      });
+    </script>
   </div>
 </section>
 
@@ -106,9 +152,17 @@ function countdownText(now: Date) {
     display: flex; align-items: center; justify-content: center; text-align: center;
     padding: 12px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.6);
   }
-  .photo:has(img) { padding: 0; border: 0; }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .photo:has(img) { padding: 0; border: 0; position: relative; }
+  /* All photos of a frame sit on top of each other; only the .active one is visible */
+  .slide {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 1.4s ease;
+  }
+  .slide.active { opacity: 1; }
   .photo.tall { grid-row: 1 / 3; }
+  /* The photos are landscape (3:2) but the frames are taller, so each photo is cropped and shown
+     wider than its frame: the tall one needs ≈ 1.5 × 460px = 700px of image, the small ones ≈ 400px.
+     The "sizes" above use those widths so the browser downloads a sharp enough version. */
 
   /* Tablet & phone: stack text above the collage */
   @media (max-width: 900px) {
@@ -123,6 +177,30 @@ function countdownText(now: Date) {
 </style>
 
 <script>
+  // Crossfade: every frame moves to its next photo on its own timer. Pauses while the tab is hidden,
+  // and stays still for visitors who prefer reduced motion.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) {
+    document.querySelectorAll<HTMLElement>('[data-frame]').forEach((frame) => {
+      const slides = [...frame.querySelectorAll<HTMLImageElement>('.slide[data-src]')];
+      if (slides.length < 2) return;
+      const seconds = Number(frame.dataset.seconds) || 11;
+
+      const next = async () => {
+        if (!document.hidden) {
+          const current = slides.findIndex((s) => s.classList.contains('active'));
+          const img = slides[(current + 1) % slides.length];
+          if (!img.src) { img.srcset = img.dataset.srcset ?? ''; img.src = img.dataset.src ?? ''; }
+          try { await img.decode(); } catch { /* show it anyway */ }
+          slides[current]?.classList.remove('active');
+          img.classList.add('active');
+        }
+        setTimeout(next, seconds * 1000);
+      };
+      setTimeout(next, seconds * 1000);
+    });
+  }
+
   // Keep the countdown accurate on the visitor's own date (the page is built ahead of time).
   const el = document.getElementById('countdown');
   if (el) {

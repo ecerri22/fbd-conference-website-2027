@@ -1,0 +1,44 @@
+---
+// Navy title band for inner pages (same look as the homepage hero, but compact).
+import data from '../data/conference.json';
+
+interface Props {
+  title: string;
+  lead?: string;
+  eyebrow?: string;
+  crumbs?: { label: string; href: string }[];   // parent pages, not including the current one
+}
+const { title, lead, eyebrow, crumbs = [] } = Astro.props;
+const trail = [{ label: data.editionPage.home, href: '/' }, ...crumbs];
+---
+<section class="page-hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <ol>
+        {trail.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+    {eyebrow && <span class="badge">{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .page-hero { background: var(--navy-dark); color: var(--on-dark); padding: clamp(32px, 5vw, 56px) 0 clamp(44px, 6vw, 72px); }
+  .crumbs ol { list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 14px; }
+  .crumbs li { display: flex; align-items: center; gap: 6px; }
+  .crumbs li + li::before { content: '/'; color: rgba(255, 255, 255, 0.35); }
+  .crumbs a { color: var(--on-dark); text-decoration: none; }
+  .crumbs a:hover { color: #fff; text-decoration: underline; }
+  .crumbs [aria-current] { color: #fff; font-weight: 600; }
+  .badge {
+    display: inline-flex; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px;
+    font-size: 14px; font-weight: 600; color: var(--accent);
+    background: rgba(169, 184, 255, 0.16); border: 1px solid rgba(169, 184, 255, 0.4);
+  }
+  h1 { color: #fff; font-size: clamp(32px, 5vw, 54px); line-height: 1.08; letter-spacing: -0.03em; max-width: 900px; }
+  .lead { margin: 16px 0 0; font-size: clamp(16px, 1.8vw, 18px); line-height: 1.65; max-width: 640px; }
+</style>

@@ -1,0 +1,245 @@
+---
+// One page per past edition: /past-conferences/13th, /past-conferences/12th, ...
+// Generated automatically from src/content/editions/*.json. Every block below only
+// appears when the edition's JSON has something for it.
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import PeopleGrid from '../../components/PeopleGrid.astro';
+import CommitteeList from '../../components/CommitteeList.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import data from '../../data/conference.json';
+import { getEditions, documentUrl, speakerPhoto, type Edition } from '../../lib/editions';
+
+export async function getStaticPaths() {
+  const editions = await getEditions();
+  return editions.map((edition, i) => ({
+    params: { edition: edition.id },
+    props: { edition, newer: editions[i - 1], older: editions[i + 1] },
+  }));
+}
+
+interface Props { edition: Edition; newer?: Edition; older?: Edition }
+const { edition, newer, older } = Astro.props;
+const e = edition.data;
+const t = data.editionPage;
+const withEdition = (label: string) => label.replace('{edition}', e.shortName);
+
+const docs = e.documents
+  .map((d) => ({ ...d, url: documentUrl(edition.id, d.file), ext: d.file.split('.').pop()?.toUpperCase() ?? '' }));
+const hasDocs = docs.length > 0 || e.proceedingsUrl;
+const speakers = e.keynoteSpeakers.map((s) => ({ ...s, photo: speakerPhoto(edition.id, s.photo) }));
+const ss = e.specialSession;
+---
+<Layout title={e.name} description={`${e.name}: ${e.theme}`}>
+  <PageHero
+    title={e.name}
+    eyebrow={e.year}
+    crumbs={[{ label: t.breadcrumb, href: '/past-conferences' }]}
+  >
+    <dl class:list={['facts', { 'no-venue': !e.venue }]}>
+      <div><dt>{t.themeLabel}</dt><dd>{e.theme}</dd></div>
+      <div><dt>{t.dateLabel}</dt><dd>{e.date}</dd></div>
+      {e.venue && <div><dt>{t.venueLabel}</dt><dd>{e.venue}</dd></div>}
+    </dl>
+  </PageHero>
+
+  {(e.description || hasDocs) && (
+    <section class="section about">
+      <div class:list={['container', { 'about-grid': e.description }]}>
+        {e.description && (
+          <div>
+            <h2 class="section-title">{t.aboutTitle}</h2>
+            <p class="description">{e.description}</p>
+          </div>
+        )}
+
+        {hasDocs && (
+          <aside class:list={['docs', { wide: !e.description }]}>
+            <h2 class="docs-title">{t.documentsTitle}</h2>
+            <ul>
+              {e.proceedingsUrl && (
+                <li>
+                  <a href={e.proceedingsUrl} class="doc doc-main" target="_blank" rel="noopener">
+                    <span class="doc-icon" aria-hidden="true">PDF</span>
+                    <span class="doc-text"><strong>{t.proceedings}</strong><span>{t.proceedingsHint}</span></span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" /></svg>
+                  </a>
+                </li>
+              )}
+              {docs.map((d) => (
+                <li>
+                  {d.url ? (
+                    <a href={d.url} class="doc" download>
+                      <span class="doc-icon" aria-hidden="true">{d.ext}</span>
+                      <span class="doc-text"><strong>{d.label}</strong><span>{t.download} ({d.ext})</span></span>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" /></svg>
+                    </a>
+                  ) : (
+                    <div class="doc doc-missing">
+                      <span class="doc-icon" aria-hidden="true">PDF</span>
+                      <span class="doc-text"><strong>{d.label}</strong><span>{t.documentMissing}</span></span>
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+    </section>
+  )}
+
+  {speakers.length > 0 && (
+    <section class="section block">
+      <div class="container">
+        <h2 class="section-title">{withEdition(t.keynoteTitle)}</h2>
+        <PeopleGrid people={speakers} />
+      </div>
+    </section>
+  )}
+
+  {ss && (
+    <section class="section block">
+      <div class="container">
+        <div class="special">
+          <span class="eyebrow">{t.specialSessionEyebrow}</span>
+          <h2 class="section-title">“{ss.title}”</h2>
+          {ss.partner && <p class="partner">{ss.partner}</p>}
+          <div class="special-grid">
+            <div>
+              {ss.intro && <p class="text">{ss.intro}</p>}
+              {ss.topics.length > 0 && (
+                <>
+                  <h3 class="sub">{ss.topicsTitle}</h3>
+                  <ul class="tags">{ss.topics.map((topic) => <li>{topic}</li>)}</ul>
+                </>
+              )}
+            </div>
+            <div>
+              {ss.aboutTitle && (
+                <h3 class="sub">
+                  {ss.aboutLink ? <a href={ss.aboutLink} target="_blank" rel="noopener">{ss.aboutTitle}</a> : ss.aboutTitle}
+                </h3>
+              )}
+              {ss.about && <p class="text small">{ss.about}</p>}
+            </div>
+          </div>
+          {ss.logos.length > 0 && (
+            <ul class="logos">
+              {ss.logos.map((l) => <li><img src={l.logo} alt={l.name} loading="lazy" /></li>)}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {e.scientificCommittee.length > 0 && (
+    <section class="section block">
+      <div class="container">
+        <h2 class="section-title">{withEdition(t.committeeTitle)}</h2>
+        <CommitteeList members={e.scientificCommittee} />
+      </div>
+    </section>
+  )}
+
+  <section class="section photos">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">{t.photosTitle}</h2>
+          {edition.photos.length === 0 && <p class="section-lead">{t.noPhotos}</p>}
+        </div>
+        {edition.photos.length > 0 && <a href={`/gallery?edition=${edition.id}`} class="link-arrow">{t.galleryLink}</a>}
+      </div>
+      {edition.photos.length > 0 && <PhotoGrid photos={edition.photos} />}
+    </div>
+  </section>
+
+  <nav class="container pager" aria-label="Other editions">
+    {newer ? <a href={newer.url} class="btn btn-outline">← {t.newer}: {newer.data.shortName}</a> : <span></span>}
+    {older && <a href={older.url} class="btn btn-outline">{t.older}: {older.data.shortName} →</a>}
+  </nav>
+
+  <Lightbox />
+</Layout>
+
+<style>
+  .facts {
+    margin: 28px 0 0; display: grid; grid-template-columns: 2fr 1fr 1.3fr; gap: 12px; max-width: 1000px;
+  }
+  .facts.no-venue { grid-template-columns: 2fr 1fr; max-width: 820px; }
+  .facts div {
+    background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px; padding: 14px 18px;
+  }
+  dt { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 4px; }
+  dd { margin: 0; color: #fff; font-weight: 600; font-size: 16px; line-height: 1.4; }
+
+  .about { padding-bottom: clamp(24px, 4vw, 40px); }
+  .about-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start; }
+  .description { margin: 6px 0 0; font-size: 17px; line-height: 1.7; color: var(--text-2); max-width: 680px; }
+
+  .docs { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .docs.wide ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+  .docs-title { font-size: 20px; margin-bottom: 14px; }
+  .docs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .doc {
+    display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px;
+    background: #fff; border: 1px solid var(--line); text-decoration: none; color: var(--navy);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  a.doc:hover { border-color: var(--lavender-line); box-shadow: 0 8px 20px rgba(20, 42, 92, 0.08); }
+  .doc-main { background: var(--navy-dark); border-color: var(--navy-dark); color: #fff; }
+  .doc-main .doc-icon { background: var(--accent); color: var(--navy-dark); }
+  .doc-main .doc-text strong { color: #fff; }
+  .doc-main .doc-text span { color: var(--on-dark); }
+  .doc-icon {
+    width: 42px; height: 42px; border-radius: 10px; flex: none; display: flex; align-items: center; justify-content: center;
+    background: var(--navy-dark); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  }
+  .doc-text { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .doc-text strong { color: var(--navy-dark); font-size: 15px; }
+  .doc-text span { color: var(--muted); font-size: 13px; }
+  .doc-missing { border-style: dashed; }
+  .doc-missing .doc-icon { background: var(--lavender-line); color: #4A5585; }
+
+  .block { padding-top: clamp(24px, 4vw, 40px); padding-bottom: clamp(24px, 4vw, 40px); }
+  .block .section-title { margin-bottom: 24px; }
+
+  .special {
+    background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: clamp(24px, 4vw, 44px);
+  }
+  .special .section-title { margin-bottom: 8px; }
+  .partner { margin: 0 0 24px; font-weight: 700; color: var(--navy); }
+  .special-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 48px); }
+  .text { margin: 0 0 20px; color: var(--text-2); font-size: 16.5px; line-height: 1.7; }
+  .text.small { font-size: 15.5px; }
+  .sub { font-size: 17px; margin-bottom: 12px; }
+  .sub a { color: var(--navy-dark); }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags li { background: #fff; border: 1px solid var(--lavender-line); color: var(--navy-dark); border-radius: 999px; padding: 7px 18px; font-size: 14px; }
+  .logos {
+    list-style: none; margin: 28px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px 40px;
+  }
+  .logos img { max-height: 64px; width: auto; }
+
+  .photos { padding-top: clamp(24px, 4vw, 40px); }
+
+  .pager {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+    padding-bottom: clamp(56px, 8vw, 96px);
+  }
+
+  @media (max-width: 860px) {
+    .facts, .facts.no-venue { grid-template-columns: 1fr; }
+    .about-grid, .special-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .pager .btn { width: 100%; }
+    .docs { padding: 16px; }
+  }
+</style>

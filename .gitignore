@@ -23,4 +23,5 @@ pnpm-debug.log*
 # jetbrains setting folder
 .idea/
 
-jevent
+# old website (only used as a source)
+jevent/

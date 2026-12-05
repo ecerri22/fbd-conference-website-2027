@@ -1,0 +1,172 @@
+---
+// Full-screen photo viewer. Opens any <a data-lightbox> on the page.
+// Arrows / keyboard / swipe move between the photos that are currently visible
+// (so it respects the gallery filter). Large images load only when opened.
+import data from '../data/conference.json';
+const t = data.lightbox;
+---
+<dialog class="lightbox" aria-label={t.label}>
+  <div class="lb-stage">
+    <img class="lb-img" alt="" />
+  </div>
+  <div class="lb-bar">
+    <p class="lb-caption"></p>
+    <span class="lb-count" aria-live="polite"></span>
+  </div>
+  <button class="lb-btn lb-close" type="button" aria-label={t.close}>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+  </button>
+  <button class="lb-btn lb-prev" type="button" aria-label={t.prev}>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+  </button>
+  <button class="lb-btn lb-next" type="button" aria-label={t.next}>
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+  </button>
+</dialog>
+
+<style>
+  .lightbox {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0;
+    border: 0; background: rgba(10, 18, 40, 0.96); color: #fff; overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  .lightbox::backdrop { background: rgba(10, 18, 40, 0.96); }
+  .lightbox[open] { display: flex; flex-direction: column; }
+
+  .lb-stage {
+    flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center;
+    padding: 64px clamp(8px, 7vw, 96px) 8px;
+    /* Horizontal swipes are ours (next/previous photo), not the browser's "go back" gesture.
+       Pinch-zoom still works. */
+    touch-action: pan-y pinch-zoom;
+  }
+  .lb-img {
+    max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px;
+    opacity: 0; transition: opacity .2s; user-select: none; -webkit-user-drag: none;
+  }
+  .lb-img.loaded { opacity: 1; }
+  .lb-img.dragging { transition: none; }
+
+  .lb-bar {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 12px clamp(16px, 7vw, 96px) max(16px, env(safe-area-inset-bottom));
+    font-size: 15px; min-height: 52px;
+  }
+  .lb-caption { margin: 0; color: #DDE3F7; }
+  .lb-count { color: var(--accent); font-weight: 700; white-space: nowrap; margin-left: auto; }
+
+  .lb-btn {
+    position: absolute; width: 48px; height: 48px; border-radius: 999px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background .15s;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+  .lb-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .lb-close { top: 12px; right: 12px; }
+  .lb-prev, .lb-next { top: 50%; transform: translateY(-50%); }
+  .lb-prev { left: 16px; }
+  .lb-next { right: 16px; }
+  .lb-btn[hidden] { display: none; }
+
+  /* Phones: swipe is the main gesture; arrows move to the bottom bar area */
+  @media (max-width: 640px) {
+    .lb-prev, .lb-next { top: auto; bottom: max(64px, calc(env(safe-area-inset-bottom) + 56px)); transform: none; width: 44px; height: 44px; }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lb-stage { padding: 64px 0 64px; }
+    .lb-img { border-radius: 0; }
+  }
+</style>
+
+<style is:global>
+  html:has(dialog.lightbox[open]) { overflow: hidden; }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('dialog.lightbox');
+  if (dialog) {
+    const img = dialog.querySelector<HTMLImageElement>('.lb-img')!;
+    const caption = dialog.querySelector<HTMLElement>('.lb-caption')!;
+    const count = dialog.querySelector<HTMLElement>('.lb-count')!;
+    const prevBtn = dialog.querySelector<HTMLButtonElement>('.lb-prev')!;
+    const nextBtn = dialog.querySelector<HTMLButtonElement>('.lb-next')!;
+    let items: HTMLAnchorElement[] = [];
+    let index = 0;
+
+    // Only photos currently on screen (e.g. not hidden by the gallery filter).
+    const visibleItems = () =>
+      [...document.querySelectorAll<HTMLAnchorElement>('a[data-lightbox]')].filter((a) => !a.closest('[hidden]'));
+
+    const preload = (i: number) => {
+      if (items[i]) new Image().src = items[i].href;
+    };
+
+    function show(i: number) {
+      index = (i + items.length) % items.length;
+      const a = items[index];
+      img.classList.remove('loaded');
+      img.onload = () => img.classList.add('loaded');
+      img.src = a.href;
+      img.alt = a.dataset.alt ?? '';
+      if (img.complete && img.naturalWidth) img.classList.add('loaded');
+      caption.textContent = a.dataset.caption ?? '';
+      count.textContent = `${index + 1} / ${items.length}`;
+      prevBtn.hidden = nextBtn.hidden = items.length < 2;
+      preload(index + 1);
+      preload(index - 1);
+    }
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-lightbox]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      items = visibleItems();
+      dialog.showModal();
+      show(items.indexOf(a));
+    });
+
+    prevBtn.addEventListener('click', () => show(index - 1));
+    nextBtn.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('.lb-close')!.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => img.removeAttribute('src'));
+
+    // Click on the dark area around the photo closes the viewer.
+    dialog.addEventListener('click', (e) => {
+      const target = e.target as Element;
+      if (justSwiped) return;
+      if (target === dialog || target.classList.contains('lb-stage')) dialog.close();
+    });
+
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+
+    // Swipe left/right on touch screens (one finger only, so pinch-zoom still works).
+    let startX = 0, startY = 0, dx = 0, tracking = false, justSwiped = false;
+    const stage = dialog.querySelector<HTMLElement>('.lb-stage')!;
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) { tracking = false; return; }
+      tracking = true; dx = 0;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY;
+      img.classList.add('dragging');
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      if (!tracking || e.touches.length !== 1) { tracking = false; img.style.transform = ''; return; }
+      dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      if (Math.abs(dx) > Math.abs(dy)) img.style.transform = `translateX(${dx}px)`;
+    }, { passive: true });
+    stage.addEventListener('touchend', () => {
+      img.classList.remove('dragging');
+      img.style.transform = '';
+      if (tracking && Math.abs(dx) > 10) {
+        justSwiped = true;
+        setTimeout(() => (justSwiped = false), 350);
+      }
+      if (tracking && items.length > 1 && Math.abs(dx) > 50) show(dx < 0 ? index + 1 : index - 1);
+      tracking = false;
+    });
+  }
+</script>

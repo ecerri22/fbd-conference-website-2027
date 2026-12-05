@@ -8,11 +8,13 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  noindex?: boolean;   // keep a page out of search engines (e.g. a placeholder page)
 }
 
 const {
   title,
   description = '14th FBL International Conference – Faculty of Business and Law, University of Elbasan.',
+  noindex = false,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | FBL International Conference` : 'FBL International Conference 2027';
@@ -24,6 +26,7 @@ const fullTitle = title ? `${title} | FBL International Conference` : 'FBL Inter
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/png" href="/images/logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

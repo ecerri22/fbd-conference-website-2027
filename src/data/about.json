@@ -1,0 +1,37 @@
+{
+  "title": "About the conference",
+  "foreword": {
+    "title": "Foreword by the Dean of FBL",
+    "author": "Shpëtim Çerri",
+    "role": "Dean of Faculty of Business and Law",
+    "photo": "shpetim-cerri-podium.jpg",
+    "paragraphs": [
+      "The International Scientific Conference “AI Era: Rethinking Markets, Management and Legal Frameworks” aims to provide an interdisciplinary platform for academic debate and policy-oriented discussion on the major economic, business, legal, and institutional transformations driven by artificial intelligence and emerging technologies, with particular attention to emerging European economies.",
+      "The conference focuses on the interrelated challenges and opportunities associated with artificial intelligence, digital transformation, market dynamics, and organizational development, with particular attention to the legal and regulatory frameworks that influence business activity, governance, and public policy. It addresses the evolving role of markets, businesses, institutions, and regulation in a context marked by rapid technological advancement, changing competitive environments, and increasing economic and legal complexity.",
+      "The scope of the conference encompasses business management, economics, law, finance, banking, accounting, auditing, marketing, entrepreneurship, and public policy, encouraging contributions that combine theoretical insight with empirical evidence and comparative analysis. Special emphasis is placed on policy-relevant research, interdisciplinary approaches, and perspectives relevant to emerging European economies, including candidate and potential candidate countries.",
+      "The conference also highlights artificial intelligence as a key driver of economic transformation, financial innovation, organizational performance, and sustainable development, examining its regulatory, ethical, and societal implications. By bringing together scholars, policymakers, and practitioners, the conference seeks to promote dialogue on how technological innovation, responsible AI adoption, effective regulation, and institutional capacity can support competitive, resilient, and inclusive economies.",
+      "“AI Era: Rethinking Markets, Management and Legal Frameworks” aims to contribute to the advancement of scientific knowledge and to inform decision-making processes related to economic development, business transformation, market governance, and legal and regulatory reform in Europe.",
+      "We invite scholars, researchers, and professionals to submit papers that delve into these transformative themes. Whether addressing theoretical advancements, empirical findings, or practical applications, your contributions will play a vital role in shaping the discourse on economics, business, law, and societal development in an increasingly AI-driven world. We look forward to your participation and the exchange of ideas that will emerge during this conference."
+    ],
+    "signature": {
+      "name": "Shpëtim Çerri",
+      "role": "Dean of the Faculty of Business and Law, University \"Aleksandër Xhuvani\" Elbasan"
+    }
+  },
+  "organizingCommittee": {
+    "title": "Organizing Committee",
+    "members": [
+      "Dr. Doris Madhi",
+      "Dr. Robert Gajda",
+      "Dr. Matilda Kapaj",
+      "Assoc. Prof. Dr. Albana Madhi Kacollja",
+      "Dr. Shqiponjë Leksi",
+      "Dr. Gerta Gjeta",
+      "Dr. Kladiola Gjini"
+    ]
+  },
+  "scientificCommittee": {
+    "title": "Scientific Committee",
+    "note": "Scientific Committee to be announced."
+  }
+}

@@ -1,0 +1,26 @@
+---
+// Long list of committee members (name + affiliation) in two columns.
+interface Props {
+  members: { name: string; affiliation?: string }[];
+}
+const { members } = Astro.props;
+---
+<ul class="committee">
+  {members.map((m) => (
+    <li>
+      <span class="name">{m.name}</span>
+      {m.affiliation && <span class="aff">{m.affiliation}</span>}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .committee {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px;
+  }
+  li { display: flex; flex-direction: column; gap: 2px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .name { font-weight: 700; color: var(--navy-dark); }
+  .aff { color: var(--muted); font-size: 15px; }
+  @media (max-width: 760px) { .committee { grid-template-columns: 1fr; } }
+</style>

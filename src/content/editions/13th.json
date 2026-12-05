@@ -1,0 +1,289 @@
+{
+  "number": 13,
+  "name": "13th International Conference",
+  "shortName": "13th",
+  "year": "2026",
+  "date": "April 25, 2026",
+  "venue": "Faculty of Business and Law, Elbasan",
+  "theme": "Sustainable Growth, Digital Innovation and Market Dynamics: Bridging Business and Law",
+  "description": "",
+  "cover": "photo15.jpg",
+  "proceedingsUrl": "",
+  "documents": [
+    {
+      "label": "Call for papers",
+      "file": "call-for-papers-13th-2026.pdf"
+    },
+    {
+      "label": "Conference agenda",
+      "file": "agenda-13th-2026.pdf"
+    },
+    {
+      "label": "Paper template",
+      "file": "paper-template-13th.docx"
+    }
+  ],
+  "keynoteSpeakers": [
+    {
+      "name": "Prof. Annie Tubadji",
+      "affiliation": "Swansea University, Wales, United Kingdom",
+      "photo": "annie-tubadji.jpg"
+    },
+    {
+      "name": "Prof. Milena Filipova",
+      "affiliation": "South-West University “Neofit Rilski”, Blagoevgrad, Bulgaria",
+      "photo": ""
+    },
+    {
+      "name": "Prof. Ledi Moisiu",
+      "affiliation": "Director of the Regional Innovation Center of EIT RawMaterials Albania",
+      "photo": ""
+    }
+  ],
+  "scientificCommittee": [
+    {
+      "name": "Prof. Dr. Elvira Fetahu",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Prof. Dr. Annie Tubadji",
+      "affiliation": "Swansea University, Wales, United Kingdom"
+    },
+    {
+      "name": "Prof. Dr. Nigel O’Leary",
+      "affiliation": "Swansea University, Wales, United Kingdom"
+    },
+    {
+      "name": "Ajay Bailey",
+      "affiliation": "Utrecht University, Netherlands"
+    },
+    {
+      "name": "John Hall",
+      "affiliation": "Portland State University, USA"
+    },
+    {
+      "name": "Michael Fritsch",
+      "affiliation": "JENA University, Germany"
+    },
+    {
+      "name": "Martijn Burger",
+      "affiliation": "Erasmus University, Netherlands"
+    },
+    {
+      "name": "Prof. Dr. Hristo Kantrandijev",
+      "affiliation": "University of National and World Economy, Bulgaria"
+    },
+    {
+      "name": "Prof. Dr. Daniela Feschiyan",
+      "affiliation": "University of National and World Economy, Bulgaria"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Radka Andasarova",
+      "affiliation": "University of National and World Economy, Bulgaria"
+    },
+    {
+      "name": "Prof. Dr. Rayna Dimitrova",
+      "affiliation": "South-West University “Neofit Rilski”, Bulgaria"
+    },
+    {
+      "name": "Prof. Dr. Milena Filipova",
+      "affiliation": "South-West University “Neofit Rilski”, Bulgaria"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Mariya Paskaleva",
+      "affiliation": "South-West University “Neofit Rilski”, Bulgaria"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Galina Chipriyanova",
+      "affiliation": "D. A. Tsenov Academy of Economics, Bulgaria"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Eleni Meletiadou",
+      "affiliation": "Guildhall School of Business and Law, London Metropolitan University, United Kingdom"
+    },
+    {
+      "name": "Prof. Dr. Roberto Patuelli",
+      "affiliation": "University of Bologna, Italy"
+    },
+    {
+      "name": "Prof. Dr. Giovanni Luchena",
+      "affiliation": "University of Bari “Aldo Moro”, Italy"
+    },
+    {
+      "name": "Prof. Dr. Vito Sandro Leccese",
+      "affiliation": "University of Bari “Aldo Moro”, Italy"
+    },
+    {
+      "name": "Prof. Dr. Irene Canfora",
+      "affiliation": "University of Bari “Aldo Moro”, Italy"
+    },
+    {
+      "name": "Prof. Dr. Gaetano Dammaco",
+      "affiliation": "University of Bari “Aldo Moro”, Italy"
+    },
+    {
+      "name": "Prof. Dr. Brikend Aziri",
+      "affiliation": "University of Tetova, North Macedonia"
+    },
+    {
+      "name": "Prof. Dr. Vjollca Hasani Limani",
+      "affiliation": "University of Tetova, North Macedonia"
+    },
+    {
+      "name": "Prof. Dr. Elsana Aqifi",
+      "affiliation": "University of Tetova, North Macedonia"
+    },
+    {
+      "name": "Prof. Dr. Raman Ismaili",
+      "affiliation": "University of Tetova, North Macedonia"
+    },
+    {
+      "name": "Prof. Dr. Hasim Deari",
+      "affiliation": "University of Tetova, North Macedonia"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Besa Xhaferi",
+      "affiliation": "University of Tetova, North Macedonia"
+    },
+    {
+      "name": "Prof. Dr. Shkëlqim Fortuzi",
+      "affiliation": "University “Aleksandër Moisiu”, Albania"
+    },
+    {
+      "name": "Prof. Dr. Azeta Tartaraj",
+      "affiliation": "University “Aleksandër Moisiu”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Llambi Prendi",
+      "affiliation": "University “Aleksandër Moisiu”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Ervin Myftaraj",
+      "affiliation": "University “Aleksandër Moisiu”, Albania"
+    },
+    {
+      "name": "Prof. Dr. Mimoza Kasimati",
+      "affiliation": "University of Tirana, Albania"
+    },
+    {
+      "name": "Prof. Dr. Shyqyr Llaci",
+      "affiliation": "University of Tirana, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Shpëtim Çerri",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Altin Idrizi",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Arbër Gjeta",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Marsida Ashiku",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Imelda Sejdini",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Gjergji Shqau",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Nada Tapija",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Megi Marku",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Alketa Vangjeli",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Prof. Dr. Ali Turhani",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Anila Çekrezi",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Ardita Todri",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Teuta Hazizi",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Xhensila Sinanaj",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Albana Madhi",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Mimoza Kotollaku",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Dr. Rezarta Tahiraj",
+      "affiliation": "University of Elbasan “Aleksandër Xhuvani”, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Manjola Naço",
+      "affiliation": "Canadian Institute of Technology, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Reis Mulita",
+      "affiliation": "Canadian Institute of Technology, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Entelë Gavoçi",
+      "affiliation": "Canadian Institute of Technology, Albania"
+    },
+    {
+      "name": "Assoc. Prof. Abdulsalam Alkholidi",
+      "affiliation": "Canadian Institute of Technology, Albania"
+    }
+  ],
+  "captions": {},
+  "specialSession": {
+    "title": "Innovation and Sustainable Growth in the Raw Materials Sector",
+    "partner": "In collaboration with EIT Raw Materials Albania Regional Innovation Center (RIC)",
+    "intro": "This special session will explore how innovation in the raw materials sector supports sustainable economic growth, digital transformation, and market development in emerging European economies, with special focus on Albania and the Western Balkans.",
+    "topicsTitle": "Key Topics",
+    "topics": [
+      "Raw materials and sustainable growth",
+      "Innovation ecosystems and regional development",
+      "Digitalization and new technologies in industry",
+      "Legal and regulatory frameworks for markets and investment",
+      "Circular economy and green transition",
+      "Skills, entrepreneurship, and education in raw material"
+    ],
+    "aboutTitle": "About EIT Raw Materials Albania Regional Innovation Center (RIC)",
+    "aboutLink": "https://www.rawmaterialsalbania.al/en/index.php",
+    "about": "Established by Decision No. 697 on 06.12.2023, the EIT Raw Materials Albania Regional Innovation Center (RIC) is a public legal entity operating under the Ministry of Infrastructure and Energetics and EIT Raw Materials. As a hub for Albania's raw materials sector, RIC Albania connects the Western Balkans and Europe, leveraging Albania's raw material potential. It operates under national legislation and EIT Raw Materials standards via an inter-institutional quadruple helix platform. Its objectives include supporting mineral resource management, promoting innovation, providing training for qualified staff, fostering business development, strengthening industry, introducing green technologies, and ensuring social license to operate to increase primary material supply to the European market.",
+    "logos": [
+      {
+        "name": "Ministry of Infrastructure and Energy",
+        "logo": "/images/partners/ministry-of-infrastructure-and-energy.png"
+      },
+      {
+        "name": "EIT RawMaterials Albania Regional Innovation Center",
+        "logo": "/images/partners/eit-rawmaterials-ric-albania.png"
+      },
+      {
+        "name": "European Union",
+        "logo": "/images/partners/european-union.png"
+      }
+    ]
+  }
+}

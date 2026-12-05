@@ -1,0 +1,70 @@
+{
+  "number": 12,
+  "name": "12th International Conference",
+  "shortName": "12th",
+  "year": "2025",
+  "date": "April 26, 2025",
+  "venue": "Faculty of Business and Law, Elbasan",
+  "theme": "Innovation and New Visions: Perspectives on Business and Law in the 21st Century",
+  "description": "",
+  "cover": "photo14.jpg",
+  "proceedingsUrl": "",
+  "documents": [
+    {
+      "label": "Call for papers",
+      "file": "call-for-papers-12th-2025.pdf"
+    },
+    {
+      "label": "Conference agenda",
+      "file": "agenda-12th-2025.pdf"
+    },
+    {
+      "label": "Paper template",
+      "file": "paper-template-12th.docx"
+    }
+  ],
+  "keynoteSpeakers": [
+    {
+      "name": "Prof. Ajay Bailey",
+      "affiliation": "Utrecht University, Netherlands",
+      "photo": "ajay-bailey.jpg"
+    },
+    {
+      "name": "Prof. Annie Tubadji",
+      "affiliation": "Swansea University, United Kingdom",
+      "photo": "annie-tubadji.jpg"
+    },
+    {
+      "name": "Prof. Roberto Patuelli",
+      "affiliation": "University of Bologna, Italy",
+      "photo": "roberto-patuelli.jpg"
+    },
+    {
+      "name": "Prof. Nigel O'Leary",
+      "affiliation": "Swansea University and Co-director WISERD, United Kingdom",
+      "photo": "nigel-oleary.jpeg"
+    },
+    {
+      "name": "Prof. Daniela Feschiyan",
+      "affiliation": "University of National and World Economy, Bulgaria",
+      "photo": "daniela-feschiyan.jpg"
+    },
+    {
+      "name": "Prof. Desislava Stoilova",
+      "affiliation": "South-West University \"Neofit Rilski\", Bulgaria",
+      "photo": "desislava-stoilova.jpg"
+    },
+    {
+      "name": "Prof. Kurtuluş Yılmaz Genç",
+      "affiliation": "Giresun University, Turkey",
+      "photo": "kurtulus-yilmaz-genc.jpg"
+    },
+    {
+      "name": "Prof. Işıl Demirtaş",
+      "affiliation": "Giresun University, Turkey",
+      "photo": "isil-demirtas.jpg"
+    }
+  ],
+  "scientificCommittee": [],
+  "captions": {}
+}
