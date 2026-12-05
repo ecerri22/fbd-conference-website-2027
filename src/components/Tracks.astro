@@ -21,9 +21,11 @@ const { tracksSection: t } = data;
             <span class="title">{track.title}</span>
             <span class="sign" aria-hidden="true"></span>
           </summary>
-          <ul class="tags">
-            {track.topics.map((topic) => <li>{topic}</li>)}
-          </ul>
+          <div class="panel">
+            <ul class="tags">
+              {track.topics.map((topic, j) => <li style={`--i: ${j}`}>{topic}</li>)}
+            </ul>
+          </div>
         </details>
       ))}
     </div>
@@ -42,7 +44,7 @@ const { tracksSection: t } = data;
   .accordion { display: flex; flex-direction: column; gap: 10px; }
   details {
     border: 1px solid var(--line); border-radius: 16px; background: #fff;
-    transition: box-shadow .15s, border-color .15s;
+    transition: box-shadow .25s, border-color .25s;
   }
   details[open] { border-color: var(--lavender-line); box-shadow: 0 10px 28px rgba(20, 42, 92, 0.08); }
 
@@ -62,13 +64,22 @@ const { tracksSection: t } = data;
   }
   details[open] .num { background: var(--navy-dark); color: #fff; }
   .title { flex: 1; font-size: 16px; font-weight: 700; color: var(--navy-dark); line-height: 1.4; }
+  /* "+" made of two bars: when open, the vertical bar turns flat and the + becomes a − */
   .sign {
-    width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--soft);
-    display: inline-flex; align-items: center; justify-content: center;
-    font-size: 18px; font-weight: 600; color: var(--navy);
+    position: relative; width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--soft);
+    color: var(--navy); transition: background .25s, color .25s, transform .3s ease;
   }
-  .sign::before { content: '+'; }
-  details[open] .sign::before { content: '−'; }
+  .sign::before, .sign::after {
+    content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; border-radius: 2px;
+    background: currentColor; transform: translate(-50%, -50%); transition: transform .3s ease;
+  }
+  .sign::after { transform: translate(-50%, -50%) rotate(90deg); }
+  details[open] .sign { background: var(--navy-dark); color: #fff; transform: rotate(180deg); }
+  details[open] .sign::after { transform: translate(-50%, -50%) rotate(0deg); }
+  summary:hover .sign { background: var(--lavender); }
+  details[open] summary:hover .sign { background: var(--navy); }
+
+  .panel { overflow: hidden; }
 
   .tags {
     list-style: none; margin: 0; padding: 2px 18px 20px 74px;
@@ -76,7 +87,17 @@ const { tracksSection: t } = data;
   }
   .tags li {
     background: var(--lavender); color: var(--navy-dark); border-radius: 999px;
-    padding: 6px 12px; font-size: 13.5px; font-weight: 500; line-height: 1.35;
+    padding: 7px 18px; font-size: 13.5px; font-weight: 500; line-height: 1.35;
+  }
+  /* Topics fade in one after another when a track opens */
+  details[open] .tags li { animation: tag-in .35s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i) * 35ms + 60ms); }
+  @keyframes tag-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    details[open] .tags li { animation: none; }
+    .sign, .sign::before, .sign::after { transition: none; }
   }
 
   @media (max-width: 900px) {
@@ -91,3 +112,45 @@ const { tracksSection: t } = data;
     .intro .btn { width: 100%; }
   }
 </style>
+
+<script>
+  // Smooth open/close: animate the panel's height. Without JavaScript (or with reduced motion)
+  // the tracks still open and close instantly, as normal <details>.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLDetailsElement>('.accordion details').forEach((details) => {
+    const summary = details.querySelector('summary');
+    const panel = details.querySelector<HTMLElement>('.panel');
+    if (!summary || !panel) return;
+    let animation: Animation | null = null;
+    let opening = details.open;
+
+    summary.addEventListener('click', (event) => {
+      if (reduceMotion.matches) return;
+      event.preventDefault();
+      opening = !opening;
+      // Current height (also mid-animation). A closed panel can still report its old height, so use 0.
+      const from = animation || details.open ? panel.getBoundingClientRect().height : 0;
+      animation?.cancel();
+
+      if (opening) {
+        details.open = true;
+        const to = panel.scrollHeight;
+        animation = panel.animate(
+          { height: [`${from}px`, `${to}px`] },
+          { duration: 320, easing: 'cubic-bezier(.2, .7, .2, 1)' },
+        );
+      } else {
+        animation = panel.animate(
+          { height: [`${from}px`, '0px'], opacity: [1, 0] },
+          { duration: 240, easing: 'ease-in', fill: 'forwards' },   // hold the closed frame…
+        );
+        animation.onfinish = () => {
+          details.open = false;                                    // …until the panel is hidden
+          animation?.cancel();
+          animation = null;
+        };
+      }
+    });
+  });
+</script>

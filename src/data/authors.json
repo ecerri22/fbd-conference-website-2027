@@ -1,0 +1,64 @@
+{
+  "title": "Authors",
+  "nav": [
+    { "label": "Instructions for Authors", "href": "#instructions" },
+    { "label": "Deadlines and fees", "href": "#deadlines" }
+  ],
+
+  "instructions": {
+    "title": "Instructions for Authors",
+    "subtitle": "Paper Guidelines",
+    "items": [
+      { "label": "Submission", "text": "Full papers are submitted as a Microsoft Word document (.doc or .docx), sent as an email attachment to konferenca.fbd@uniel.edu.al. The paper must not exceed ten (10) pages, including references." },
+      { "label": "Structure", "text": "The full paper must include the following headings: abstract and keywords, introduction, literature review, methodology, results and discussion, conclusion, and references." },
+      { "label": "Title and authors", "text": "Title: Times New Roman, 14 pt, bold, centred. Authors: full name (last name in capitals) and affiliation (institution, city, country, email, ORCID), centred. Author names must not show any professional or academic title (e.g. Director, Dr., PhD) or any membership in a professional organization." },
+      { "label": "Abstract", "text": "Up to 250 words, Times New Roman 12 pt, italic. It should concisely state the aim, research gap, objective/research questions, methodology and main findings. Do not use first or second person (I, we, you); use “this paper” or “the authors”." },
+      { "label": "Keywords", "text": "3–5 keywords, sorted by importance, Times New Roman 12 pt, separated by commas." },
+      { "label": "Page setup", "text": "A4, portrait, normal margins (1 inch / 2.54 cm on all sides). Single line spacing, justified. Entire document in Times New Roman 12 pt, regular. Page numbers at the bottom centre, Times New Roman 10 pt. Document language: UK English, automatic hyphenation off." },
+      { "label": "Sections", "text": "Section names: Times New Roman, bold, 12 pt. Sub-sections are not preferred; if used, bold italic 12 pt. The introduction presents the scope, objective and problem, briefly reviews the literature, describes the methods and gives an overview of the main results, in paragraph form." },
+      { "label": "Figures and tables", "text": "Numbered with Arabic numerals, centred, placed close to their first reference in the text. Table captions go above the table, figure captions below the figure, each followed by a source line. Use high-quality, original figures that stay legible in black and white. Do not copy-paste tables. Equations must be written in MS Word, centred, numbered on the right." },
+      { "label": "Conclusions", "text": "Should include the principles and generalisations inferred from the results, any exceptions or problems, theoretical and/or practical implications, and recommendations." },
+      { "label": "References", "text": "APA 7th edition. Every source used must be cited in the text. References are not numbered, Times New Roman 10 pt." },
+      { "label": "Review", "text": "Papers are subject to blind peer review. Works with plagiarized content are automatically rejected. Authors are notified of the outcome by email." }
+    ],
+    "template": { "label": "Download Paper Template", "file": "/documents/14th/fbl-paper-template.docx" }
+  },
+
+  "deadlines": {
+    "title": "Deadlines and fees",
+    "intro": "Dear Authors, conference fee, important dates, submission & venue information are now available.",
+    "datesTitle": "Important Dates",
+    "dates": [
+      { "date": "January 31st, 2027", "label": "Abstract submission deadline" },
+      { "date": "March 22nd, 2027", "label": "Full paper submission deadline" },
+      { "date": "April 7th, 2027", "label": "Notification of full paper acceptance" },
+      { "date": "April 17th, 2027", "label": "Conference Day" }
+    ],
+    "fee": {
+      "title": "Conference Fee",
+      "amount": "35 EUR (3,500 ALL) per paper",
+      "mark": "*",
+      "limit": "A participant should not author or co-author more than 2 papers.",
+      "noteTitle": "Note",
+      "note": "No fee for UNIEL full-time or part-time academic staff, as well as for students."
+    },
+    "groups": [
+      {
+        "title": "General Information",
+        "items": [
+          { "label": "Information for Authors", "text": "The Scientific Committee will evaluate and accept the best papers based on the relevance of the topic, the clarity of thought and authenticity. The accepted paper will be published in the Conference Proceeding Book with ISBN. Each accepted paper will be assigned a Digital Object Identifier (DOI) through Zenodo, an open-access research repository supported by CERN and OpenAIRE." },
+          { "label": "Presentation Options", "text": "Presentations can be made in person or virtually through online sessions." },
+          { "label": "Conference Languages", "text": "English / Italian" }
+        ]
+      },
+      {
+        "title": "Submission & Venue",
+        "items": [
+          { "label": "Paper Submission", "text": "You can submit your papers at", "email": "konferenca.fbd@uniel.edu.al" },
+          { "label": "Venue", "text": "Faculty of Business and Law, Rruga Tomorr Domi, Elbasan, Albania" },
+          { "label": "Call for Papers", "text": "We kindly ask you to share this call for papers with your colleagues or other researchers interested.", "link": { "label": "Download Call For Papers", "href": "/documents/14th/call-for-papers-14th-2027.pdf" } }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+---
+// Contact: address, conference email, social media. Data: src/data/conference.json → "contact".
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import data from '../data/conference.json';
+import building from '../assets/images/faculty-building.jpeg';
+
+const t = data.contactPage;
+const c = data.contact;
+const social = [
+  { label: 'Facebook', href: c.facebook },
+  { label: 'LinkedIn', href: c.linkedin },
+  { label: 'Instagram', href: c.instagram },
+].filter((s) => s.href);
+---
+<Layout title={t.title}>
+  <PageHero title={t.title} />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="cards">
+        <div class="card">
+          <span class="label">{c.emailLabel}</span>
+          <a class="value" href={`mailto:${c.email}`}>{c.email}</a>
+        </div>
+        <div class="card">
+          <span class="label">{t.addressLabel}</span>
+          <span class="value">{c.address}</span>
+        </div>
+        {c.phone && (
+          <div class="card">
+            <span class="label">Phone</span>
+            <a class="value" href={`tel:${c.phone.replace(/\s+/g, '')}`}>{c.phone}</a>
+          </div>
+        )}
+        {social.length > 0 && (
+          <div class="card">
+            <span class="label">{t.followLabel}</span>
+            <div class="social">
+              {social.map((s) => <a href={s.href} class="btn btn-outline" rel="noopener">{s.label}</a>)}
+            </div>
+          </div>
+        )}
+      </div>
+      <Image src={building} alt={t.photoAlt} widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 560px" format="webp" quality={75} class="photo" />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  .cards { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    display: flex; flex-direction: column; gap: 6px; padding: 22px 24px;
+    background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius);
+  }
+  .label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+  .value { font-size: 19px; font-weight: 700; color: var(--navy-dark); overflow-wrap: anywhere; }
+  a.value:hover { color: var(--navy); }
+  .social { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .social .btn { min-height: 42px; padding: 8px 20px; font-size: 15px; }
+  .photo { width: 100%; height: auto; border-radius: var(--radius); }
+  @media (max-width: 860px) { .contact { grid-template-columns: 1fr; } }
+</style>

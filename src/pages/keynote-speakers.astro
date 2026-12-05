@@ -1,0 +1,25 @@
+---
+// Keynote speakers for 2027. Not in the menu yet (src/data/conference.json → site.menu)
+// and hidden from search engines until speakers are announced.
+// Past editions' speakers are on their own pages, e.g. /past-conferences/13th.
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import data from '../data/conference.json';
+
+const t = data.keynotePage;
+---
+<Layout title={t.title} noindex>
+  <PageHero title={t.title} />
+  <section class="section">
+    <div class="container">
+      <p class="tba">{t.text}</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .tba {
+    margin: 0; padding: 22px 26px; border-radius: var(--radius); max-width: 720px;
+    background: var(--lavender); color: var(--navy-dark); font-weight: 600; font-size: 18px;
+  }
+</style>

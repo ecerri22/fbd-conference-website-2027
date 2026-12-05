@@ -1,0 +1,105 @@
+---
+// About: Dean's foreword, Organizing Committee, Scientific Committee.
+// Text: src/data/about.json. Dean's photo: src/assets/people/.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import PeopleGrid from '../components/PeopleGrid.astro';
+import about from '../data/about.json';
+import deanPhoto from '../assets/people/shpetim-cerri-podium.jpg';
+
+const fw = about.foreword;
+const org = about.organizingCommittee;
+const sc = about.scientificCommittee;
+---
+<Layout title={about.title}>
+  <PageHero title={about.title}>
+    <nav class="jump" aria-label="On this page">
+      <a href="#foreword">{fw.title}</a>
+      <a href="#organizing-committee">{org.title}</a>
+      <a href="#scientific-committee">{sc.title}</a>
+    </nav>
+  </PageHero>
+
+  <section class="section" id="foreword">
+    <div class="container foreword">
+      <figure class="dean">
+        <div class="dean-photo">
+          <Image src={deanPhoto} alt={fw.author} widths={[300, 600, 900]} sizes="300px" format="webp" quality={80} loading="eager" />
+        </div>
+        <figcaption>
+          <strong>{fw.author}</strong>
+          <span>{fw.role}</span>
+        </figcaption>
+      </figure>
+      <div class="text">
+        <h2 class="section-title">{fw.title}</h2>
+        {fw.paragraphs.map((p) => <p>{p}</p>)}
+        <p class="signature">
+          <strong>{fw.signature.name}</strong>
+          <span>{fw.signature.role}</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" id="organizing-committee">
+    <div class="container">
+      <h2 class="section-title">{org.title}</h2>
+      <div class="spacer"></div>
+      <PeopleGrid people={org.members.map((name) => ({ name }))} size="small" />
+    </div>
+  </section>
+
+  <section class="section" id="scientific-committee">
+    <div class="container">
+      <h2 class="section-title">{sc.title}</h2>
+      <p class="tba">{sc.note}</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .jump a {
+    color: #fff; text-decoration: none; font-weight: 600; font-size: 15px;
+    padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.25);
+  }
+  .jump a:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
+
+  section[id] { scroll-margin-top: 16px; }
+  .foreword {
+    display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px); align-items: start;
+  }
+  .dean { margin: 0; position: sticky; top: 32px; }
+  /* Portrait photo at the podium: crop to 4:5 and zoom in towards the face (at about 54% / 41% of the photo) */
+  .dean-photo { overflow: hidden; border-radius: var(--radius); aspect-ratio: 4 / 5; }
+  .dean-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.45); transform-origin: 56% 38%; }
+  .dean figcaption { margin-top: 16px; display: flex; flex-direction: column; gap: 2px; }
+  .dean strong { font-size: 18px; color: var(--navy-dark); }
+  .dean span { color: var(--muted); font-size: 15px; }
+
+  .text { max-width: 760px; }
+  .text .section-title { margin-bottom: 20px; }
+  .text p { margin: 0 0 18px; font-size: 17px; line-height: 1.75; color: var(--text-2); }
+  .signature { display: flex; flex-direction: column; gap: 2px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .signature strong { color: var(--navy-dark); font-size: 17px; }
+  .signature span { color: var(--muted); font-size: 15px; }
+
+  .soft { background: var(--soft); }
+  .spacer { height: 18px; }
+
+  .tba {
+    margin: 18px 0 0; padding: 22px 26px; border-radius: var(--radius);
+    background: var(--lavender); color: var(--navy-dark); font-weight: 600; font-size: 17px;
+  }
+
+  @media (max-width: 860px) {
+    .foreword { grid-template-columns: 1fr; }
+    .dean { position: static; display: flex; align-items: center; gap: 18px; }
+    .dean-photo { width: 120px; flex: none; aspect-ratio: 1; border-radius: 50%; }
+    .dean-photo img { object-position: 54% 41%; transform: scale(2.6); transform-origin: 54% 41%; }
+    .dean figcaption { margin-top: 0; }
+  }
+</style>

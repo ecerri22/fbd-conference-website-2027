@@ -1,0 +1,71 @@
+---
+// List of all past editions. Data: src/content/editions/*.json (one file per edition).
+import { Image } from 'astro:assets';
+import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
+import data from '../../data/conference.json';
+import { getEditions } from '../../lib/editions';
+
+const t = data.pastConferencesPage;
+const editions = await getEditions();
+---
+<Layout title={t.title}>
+  <PageHero title={t.title} lead={t.lead} />
+
+  <section class="section">
+    <div class="container">
+      <ul class="cards">
+        {editions.map((e, i) => (
+          <li>
+            <a href={e.url} class="card">
+              <div class="cover">
+                {e.cover
+                  ? <Image src={e.cover} alt="" widths={[400, 640, 900]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" format="webp" quality={72} loading={i < 3 ? 'eager' : 'lazy'} />
+                  : <span>{t.coverPlaceholder}</span>}
+                <span class="num">{e.data.shortName}</span>
+              </div>
+              <div class="body">
+                <span class="year">{e.data.year}</span>
+                <h2>{e.data.name}</h2>
+                <p class="theme">{e.data.theme}</p>
+                <span class="more">{t.cardLink}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .cards {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 24px;
+  }
+  .card {
+    height: 100%; display: flex; flex-direction: column; text-decoration: none; color: var(--text);
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+    transition: box-shadow .2s, transform .2s, border-color .2s;
+  }
+  .card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: var(--lavender-line); }
+  .card:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+
+  .cover {
+    position: relative; aspect-ratio: 16 / 10; background: var(--lavender-line);
+    display: flex; align-items: center; justify-content: center;
+    color: #4A5585; font-size: 14px; font-weight: 600;
+  }
+  .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .num {
+    position: absolute; top: 14px; left: 14px; padding: 6px 12px; border-radius: 999px;
+    background: var(--navy-dark); color: #fff; font-size: 13px; font-weight: 800;
+  }
+
+  .body { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 24px; }
+  .year { color: var(--muted); font-size: 14px; font-weight: 600; }
+  h2 { font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
+  .theme { margin: 0 0 14px; color: var(--text-2); font-size: 15px; }
+  .more { margin-top: auto; font-weight: 700; color: var(--navy); }
+  .card:hover .more { text-decoration: underline; }
+</style>

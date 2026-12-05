@@ -1,0 +1,55 @@
+---
+// Grid of optimized, lazy-loaded thumbnails. Each opens in the <Lightbox /> (include it once per page).
+// Without JavaScript, a click simply opens the large image.
+import { Image } from 'astro:assets';
+import { fullSize, type Photo } from '../lib/editions';
+
+interface Props {
+  photos: Photo[];
+  placeholders?: number;     // grey tiles to show when there are no photos yet
+  placeholderText?: string;
+  eager?: number;            // how many of the first thumbnails load immediately (above the fold)
+}
+const { photos, placeholders = 6, placeholderText = '[Photo]', eager = 0 } = Astro.props;
+const items = await Promise.all(photos.map(async (p) => ({ ...p, full: await fullSize(p.src) })));
+---
+<ul class="photo-grid">
+  {items.length > 0
+    ? items.map((p, i) => (
+        <li>
+          <a href={p.full} data-lightbox data-alt={p.alt} data-caption={p.caption}>
+            <Image
+              src={p.src}
+              alt={p.alt}
+              widths={[320, 480, 720]}
+              sizes="(max-width: 560px) 50vw, (max-width: 900px) 33vw, 300px"
+              format="webp"
+              quality={72}
+              loading={i < eager ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </a>
+        </li>
+      ))
+    : Array.from({ length: placeholders }, () => (
+        <li class="ph" aria-hidden="true"><span>{placeholderText}</span></li>
+      ))}
+</ul>
+
+<style>
+  .photo-grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 12px;
+  }
+  li { aspect-ratio: 4 / 3; border-radius: 16px; overflow: hidden; background: var(--lavender-line); }
+  a { display: block; height: 100%; }
+  a:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; border-radius: 16px; }
+  img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+  a:hover img { transform: scale(1.04); }
+  .ph { display: flex; align-items: center; justify-content: center; color: #4A5585; font-size: 14px; font-weight: 600; }
+
+  @media (max-width: 560px) {
+    .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    li, a:focus-visible { border-radius: 12px; }
+  }
+</style>

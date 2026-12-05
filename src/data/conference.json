@@ -42,10 +42,26 @@
     },
     "primaryButton": { "label": "Submit your abstract →", "href": "/call-for-papers" },
     "secondaryButton": { "label": "Explore the tracks", "href": "#tracks" },
+    "photoChangeSeconds": [9, 11, 13],
     "photos": [
-      { "image": "", "alt": "", "placeholder": "[Photo: conference hall]" },
-      { "image": "", "alt": "", "placeholder": "[Photo: speaker]" },
-      { "image": "", "alt": "", "placeholder": "[Photo: audience]" }
+      {
+        "placeholder": "[Photo: conference hall]",
+        "pool": [
+          { "image": "13th/photo26.jpg", "alt": "A full conference hall at the 13th International Conference" }
+        ]
+      },
+      {
+        "placeholder": "[Photo: speaker]",
+        "pool": [
+          { "image": "12th/photo66.jpg", "alt": "A research presentation in a parallel session, 12th International Conference" }
+        ]
+      },
+      {
+        "placeholder": "[Photo: networking]",
+        "pool": [
+          { "image": "13th/photo33.jpg", "alt": "Participants meeting in front of the 13th International Conference banner" }
+        ]
+      }
     ]
   },
 
@@ -73,10 +89,10 @@
     "lead": "Talks, panels and conversations from past FBL conferences.",
     "button": { "label": "Open the gallery →", "href": "/gallery" },
     "extraPhotos": [
-      { "image": "", "alt": "", "placeholder": "[Photo]" },
-      { "image": "", "alt": "", "placeholder": "[Photo]" },
-      { "image": "", "alt": "", "placeholder": "[Photo]" },
-      { "image": "", "alt": "", "placeholder": "[Photo]" }
+      { "image": "13th/photo14.jpg", "alt": "Organising team of the 13th International Conference", "placeholder": "[Photo]" },
+      { "image": "12th/photo29.jpg", "alt": "Panel session at the 12th International Conference", "placeholder": "[Photo]" },
+      { "image": "13th/photo38.jpg", "alt": "Participants at the 13th International Conference", "placeholder": "[Photo]" },
+      { "image": "12th/photo57.jpg", "alt": "Students in the audience, 12th International Conference", "placeholder": "[Photo]" }
     ]
   },
 
@@ -86,6 +102,64 @@
     "title": "Ready to present your research?",
     "text": "Submit your abstract by 31 January 2027. Join us in Elbasan or online.",
     "button": { "label": "Submit your abstract →", "href": "/call-for-papers" }
+  },
+
+  "pastConferencesPage": {
+    "title": "Past conferences",
+    "lead": "Every edition of the FBL International Conference: themes, programmes, proceedings and photos.",
+    "cardLink": "View edition →",
+    "coverPlaceholder": "[Cover photo]"
+  },
+
+  "editionPage": {
+    "home": "Home",
+    "breadcrumb": "Past conferences",
+    "dateLabel": "Date",
+    "venueLabel": "Venue",
+    "themeLabel": "Theme",
+    "aboutTitle": "About this edition",
+    "documentsTitle": "Documents",
+    "download": "Download",
+    "proceedings": "Download proceedings",
+    "proceedingsHint": "Book of proceedings",
+    "keynoteTitle": "Keynote speakers – {edition} edition",
+    "committeeTitle": "Scientific Committee – {edition} edition",
+    "specialSessionEyebrow": "Special session",
+    "documentMissing": "Coming soon",
+    "photosTitle": "Photos",
+    "galleryLink": "Open in the gallery →",
+    "noPhotos": "Photos from this edition will be added soon.",
+    "newer": "Newer edition",
+    "older": "Older edition"
+  },
+
+  "keynotePage": {
+    "title": "Keynote speakers",
+    "text": "Keynote speakers will be announced soon."
+  },
+
+  "contactPage": {
+    "title": "Contact us",
+    "addressLabel": "Address",
+    "followLabel": "Follow us",
+    "photoAlt": "The Faculty of Business and Law building in Elbasan"
+  },
+
+  "galleryPage": {
+    "title": "Gallery",
+    "lead": "Moments from previous FBL conferences. Choose an edition or browse them all.",
+    "filterLabel": "Filter photos by edition",
+    "filterAll": "All",
+    "photos": "photos",
+    "noPhotos": "Photos coming soon.",
+    "editionLink": "About this edition →"
+  },
+
+  "lightbox": {
+    "label": "Photo viewer",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo"
   },
 
   "importantDates": [
@@ -172,9 +246,9 @@
       "topics": [
         "Civil liability and accountability for AI systems",
         "Smart contracts and automated transactions",
-        "Corporate governance and directors' responsibilities",
+        "Corporate governance and directors’ responsibilities",
         "Competition law and consumer protection",
-        "Labour law, algorithmic management and workers' rights",
+        "Labour law, algorithmic management and workers’ rights",
         "Personality rights and digital identity protection",
         "Cross-border disputes and sector-specific legal challenges"
       ]
@@ -204,25 +278,22 @@
     }
   ],
 
-  "pastEditions": [
-    { "name": "13th FBL Conference", "year": "[Year]", "image": "", "link": "/past-conferences" },
-    { "name": "12th FBL Conference", "year": "[Year]", "image": "", "link": "/past-conferences" }
-  ],
-
   "partners": [
-    { "name": "CIT", "logo": "" },
-    { "name": "SWU", "logo": "" },
-    { "name": "UAMD", "logo": "" },
-    { "name": "University of Tetova", "logo": "" },
-    { "name": "EIT RawMaterials", "logo": "" },
-    { "name": "EMN", "logo": "" }
+    { "name": "Canadian Institute of Technology (CIT)", "logo": "/images/partners/cit.png" },
+    { "name": "South-West University “Neofit Rilski” (SWU)", "logo": "/images/partners/swu.png" },
+    { "name": "University “Aleksandër Moisiu” Durrës (UAMD)", "logo": "/images/partners/uamd.png" },
+    { "name": "University of Tetova", "logo": "/images/partners/university-of-tetova.png" },
+    { "name": "EIT RawMaterials Albania Regional Innovation Center", "logo": "/images/partners/eit-rawmaterials-ric-albania.png" },
+    { "name": "EMN", "logo": "/images/partners/emn.png" }
   ],
 
   "contact": {
-    "email": "[conference email]",
-    "phone": "[phone]",
-    "facebook": "#",
-    "linkedin": "#",
-    "instagram": "#"
+    "email": "konferenca.fbd@uniel.edu.al",
+    "emailLabel": "Conference Email:",
+    "address": "Faculty of Business and Law, Rruga Tomorr Domi, Elbasan, Albania",
+    "phone": "",
+    "facebook": "https://www.facebook.com/p/FBD-Elbasan-61578020383389/",
+    "linkedin": "https://www.linkedin.com/in/fakulteti-i-biznesit-dhe-i-drejt%C3%ABsis%C3%AB-universiteti-i-elbasanit-aleksand%C3%ABr-xhuvani-13a976349/",
+    "instagram": "https://www.instagram.com/fakulteti_biznes_drejtesi_el/"
   }
 }

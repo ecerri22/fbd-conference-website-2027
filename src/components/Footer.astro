@@ -15,14 +15,14 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer-col">
       <span class="footer-head">{f.contactHeading}</span>
-      <span>{contact.email}</span>
-      <span>{contact.phone}</span>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+      {contact.phone && <span>{contact.phone}</span>}
     </div>
     <div class="footer-col">
       <span class="footer-head">{f.followHeading}</span>
-      <a href={contact.facebook}>Facebook</a>
-      <a href={contact.linkedin}>LinkedIn</a>
-      <a href={contact.instagram}>Instagram</a>
+      {contact.facebook && <a href={contact.facebook} rel="noopener">Facebook</a>}
+      {contact.linkedin && <a href={contact.linkedin} rel="noopener">LinkedIn</a>}
+      {contact.instagram && <a href={contact.instagram} rel="noopener">Instagram</a>}
     </div>
   </div>
   <div class="container footer-bottom">© {year} {f.copyright}</div>
