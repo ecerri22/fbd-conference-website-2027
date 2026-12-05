@@ -1,12 +1,92 @@
 {
   "edition": "14th",
-  "title": "AI Era: Rethinking Markets, Management and Legal Frameworks",
+  "title": "AI Era: Rethinking Markets, Management & Legal Frameworks",
+  "titleLead": "AI Era: Rethinking",
+  "titleHighlight": "Markets, Management & Legal Frameworks",
   "welcome": "[One-sentence welcome: who the conference is for and what it brings together.]",
   "date": "17 April 2027",
   "format": "Hybrid · in person & online",
   "venue": "Faculty of Business and Law, Elbasan",
-  "nextDeadline": { "label": "Abstract deadline", "date": "31 January 2027" },
+  "nextDeadline": { "label": "Abstract deadline", "date": "31 January 2027", "iso": "2027-01-31" },
   "agendaPdf": "",
+
+  "site": {
+    "name": "FBL International Conference",
+    "logoAlt": "Fakulteti i Biznesit dhe i Drejtësisë",
+    "submitLabel": "Submit abstract",
+    "submitLink": "/call-for-papers",
+    "menu": [
+      { "label": "About", "href": "/about" },
+      { "label": "Call for papers", "href": "/call-for-papers" },
+      { "label": "Authors", "href": "/authors" },
+      { "label": "Past conferences", "href": "/past-conferences" },
+      { "label": "Gallery", "href": "/gallery" },
+      { "label": "Contact", "href": "/contact" }
+    ],
+    "footer": {
+      "address": "Faculty of Business and Law, University of Elbasan, Albania",
+      "contactHeading": "Contact",
+      "followHeading": "Follow",
+      "copyright": "Faculty of Business and Law, University of Elbasan"
+    }
+  },
+
+  "hero": {
+    "badge": "14th edition · 17 April 2027",
+    "countdown": {
+      "prefix": "Abstracts close in",
+      "day": "day",
+      "days": "days",
+      "today": "Abstracts close today",
+      "closed": "Abstract submission is closed"
+    },
+    "primaryButton": { "label": "Submit your abstract →", "href": "/call-for-papers" },
+    "secondaryButton": { "label": "Explore the tracks", "href": "#tracks" },
+    "photos": [
+      { "image": "", "alt": "", "placeholder": "[Photo: conference hall]" },
+      { "image": "", "alt": "", "placeholder": "[Photo: speaker]" },
+      { "image": "", "alt": "", "placeholder": "[Photo: audience]" }
+    ]
+  },
+
+  "stats": [
+    { "value": "14th", "label": "edition" },
+    { "value": "9", "label": "research tracks" },
+    { "value": "Hybrid", "label": "in Elbasan & online" },
+    { "value": "6", "label": "partner institutions" }
+  ],
+
+  "datesSection": {
+    "title": "Important dates",
+    "lead": "Key milestones for authors and participants."
+  },
+
+  "tracksSection": {
+    "eyebrow": "Call for papers",
+    "title": "Nine tracks, one question: how is AI changing our field?",
+    "text": "Research spans economics, management, finance, accounting and law. Open a track to see its topics.",
+    "button": { "label": "Read the call for papers", "href": "/call-for-papers" }
+  },
+
+  "gallerySection": {
+    "title": "Moments from previous editions",
+    "lead": "Talks, panels and conversations from past FBL conferences.",
+    "button": { "label": "Open the gallery →", "href": "/gallery" },
+    "extraPhotos": [
+      { "image": "", "alt": "", "placeholder": "[Photo]" },
+      { "image": "", "alt": "", "placeholder": "[Photo]" },
+      { "image": "", "alt": "", "placeholder": "[Photo]" },
+      { "image": "", "alt": "", "placeholder": "[Photo]" }
+    ]
+  },
+
+  "partnersSection": { "title": "In partnership with" },
+
+  "cta": {
+    "title": "Ready to present your research?",
+    "text": "Submit your abstract by 31 January 2027. Join us in Elbasan or online.",
+    "button": { "label": "Submit your abstract →", "href": "/call-for-papers" }
+  },
 
   "importantDates": [
     { "date": "31 Jan 2027", "label": "Abstract submission", "current": true },

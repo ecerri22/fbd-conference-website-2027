@@ -1,13 +1,16 @@
 ---
-// Conference tracks as an accordion. Uses the browser's built-in <details>,
-// so it works without any JavaScript. The first track starts open.
+// Two columns: intro on the left, accordion of tracks on the right.
+// The accordion uses the browser's built-in <details>, so it works without JavaScript.
 import data from '../data/conference.json';
+const { tracksSection: t } = data;
 ---
-<section class="section">
-  <div class="container narrow">
-    <div class="center">
-      <h2 class="section-title">Conference tracks</h2>
-      <p class="section-lead">Nine tracks across economics, management and law. Open a track to see its topics.</p>
+<section class="section tracks-section" id="tracks">
+  <div class="container tracks-grid">
+    <div class="intro">
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h2 class="section-title">{t.title}</h2>
+      <p class="text">{t.text}</p>
+      <a href={t.button.href} class="btn btn-primary">{t.button.label}</a>
     </div>
 
     <div class="accordion">
@@ -18,49 +21,73 @@ import data from '../data/conference.json';
             <span class="title">{track.title}</span>
             <span class="sign" aria-hidden="true"></span>
           </summary>
-          <ul>
+          <ul class="tags">
             {track.topics.map((topic) => <li>{topic}</li>)}
           </ul>
         </details>
       ))}
     </div>
-
-    <div class="center more"><a href="/call-for-papers" class="link-arrow">Read the full call for papers →</a></div>
   </div>
 </section>
 
 <style>
-  .narrow { max-width: 880px; }
-  .center { text-align: center; }
-  .more { margin-top: 24px; }
+  .tracks-section { scroll-margin-top: 16px; }
+  .tracks-grid {
+    display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(32px, 5vw, 72px); align-items: start;
+  }
+  .intro { position: sticky; top: 32px; display: flex; flex-direction: column; align-items: flex-start; }
+  .text { color: var(--muted); font-size: 17px; margin: 6px 0 28px; max-width: 440px; }
 
-  .accordion { border: 1px solid var(--lavender-line); border-radius: 12px; overflow: hidden; background: #fff; }
-  details + details { border-top: 1px solid var(--line); }
+  .accordion { display: flex; flex-direction: column; gap: 10px; }
+  details {
+    border: 1px solid var(--line); border-radius: 16px; background: #fff;
+    transition: box-shadow .15s, border-color .15s;
+  }
+  details[open] { border-color: var(--lavender-line); box-shadow: 0 10px 28px rgba(20, 42, 92, 0.08); }
 
   summary {
-    list-style: none; cursor: pointer; min-height: 64px;
-    display: flex; align-items: center; gap: 18px; padding: 16px 24px;
+    list-style: none; cursor: pointer; min-height: 64px; border-radius: 16px;
+    display: flex; align-items: center; gap: 16px; padding: 12px 18px;
   }
   summary::-webkit-details-marker { display: none; }
-  summary:hover { background: var(--soft); }
-  summary:focus-visible { outline: 2px solid var(--navy); outline-offset: -2px; }
-  details[open] summary { background: var(--soft); }
+  summary:hover .title { color: var(--navy); }
+  summary:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
 
-  .num { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--number); min-width: 26px; }
-  .title { flex: 1; font-size: 17px; font-weight: 600; color: var(--navy-dark); line-height: 1.4; }
-  .sign { width: 24px; text-align: center; font-size: 22px; color: var(--navy); }
+  .num {
+    width: 40px; height: 40px; border-radius: 12px; flex: none;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--lavender); color: var(--navy); font-weight: 800; font-size: 14px;
+    transition: background .15s, color .15s;
+  }
+  details[open] .num { background: var(--navy-dark); color: #fff; }
+  .title { flex: 1; font-size: 16px; font-weight: 700; color: var(--navy-dark); line-height: 1.4; }
+  .sign {
+    width: 30px; height: 30px; border-radius: 50%; flex: none; background: var(--soft);
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 600; color: var(--navy);
+  }
   .sign::before { content: '+'; }
   details[open] .sign::before { content: '−'; }
 
-  ul {
-    margin: 0; padding: 4px 24px 22px 68px; background: var(--soft);
-    display: flex; flex-direction: column; gap: 10px;
-    font-size: 16px; color: var(--text-2); line-height: 1.45;
+  .tags {
+    list-style: none; margin: 0; padding: 2px 18px 20px 74px;
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tags li {
+    background: var(--lavender); color: var(--navy-dark); border-radius: 999px;
+    padding: 6px 12px; font-size: 13.5px; font-weight: 500; line-height: 1.35;
   }
 
+  @media (max-width: 900px) {
+    .tracks-grid { grid-template-columns: 1fr; }
+    .intro { position: static; }
+  }
   @media (max-width: 560px) {
-    summary { gap: 12px; padding: 14px 16px; }
-    .title { font-size: 16px; }
-    ul { padding: 4px 16px 18px 46px; }
+    summary { gap: 12px; padding: 12px 14px; }
+    .num { width: 34px; height: 34px; border-radius: 10px; font-size: 13px; }
+    .title { font-size: 15px; }
+    .tags { padding: 0 14px 16px; }
+    .intro .btn { width: 100%; }
   }
 </style>

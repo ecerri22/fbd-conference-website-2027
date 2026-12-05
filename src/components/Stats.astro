@@ -1,0 +1,38 @@
+---
+// White card that overlaps the bottom of the hero. Text: conference.json → "stats".
+import data from '../data/conference.json';
+---
+<section class="stats-wrap" aria-label="Conference at a glance">
+  <div class="container">
+    <dl class="stats">
+      {data.stats.map((s) => (
+        <div class="stat">
+          <dt>{s.value}</dt>
+          <dd>{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stats-wrap { position: relative; z-index: 2; margin-top: clamp(-96px, -8vw, -64px); }
+  .stats {
+    margin: 0; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: clamp(20px, 3vw, 32px) 8px;
+  }
+  .stat { padding: 4px clamp(14px, 2.5vw, 28px); display: flex; flex-direction: column; gap: 4px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+  dt { font-size: clamp(24px, 3vw, 34px); font-weight: 800; color: var(--navy-dark); line-height: 1.1; letter-spacing: -0.02em; }
+  dd { margin: 0; color: var(--muted); font-size: 15px; font-weight: 500; }
+
+  /* Tablet & phone: 2 × 2 grid */
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; }
+    .stat { padding: 18px 16px; }
+    .stat + .stat { border-left: 0; }
+    .stat:nth-child(even) { border-left: 1px solid var(--line); }
+    .stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+</style>

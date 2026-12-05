@@ -1,14 +1,16 @@
 ---
+// Four rounded cards. The one marked "current": true in conference.json is highlighted in navy.
 import data from '../data/conference.json';
+const { datesSection } = data;
 ---
 <section class="section dates-section">
   <div class="container">
-    <h2 class="section-title">Important dates</h2>
-    <p class="section-lead">Key milestones for authors and participants.</p>
-    <ol class="timeline">
-      {data.importantDates.map((d) => (
-        <li class={d.current ? 'current' : ''}>
-          <div class="track"><span class="dot"></span><span class="bar"></span></div>
+    <h2 class="section-title">{datesSection.title}</h2>
+    <p class="section-lead">{datesSection.lead}</p>
+    <ol class="cards">
+      {data.importantDates.map((d, i) => (
+        <li class={d.current ? 'card current' : 'card'} aria-current={d.current ? 'step' : undefined}>
+          <span class="step">{String(i + 1).padStart(2, '0')}</span>
           <span class="date">{d.date}</span>
           <span class="label">{d.label}</span>
         </li>
@@ -18,28 +20,38 @@ import data from '../data/conference.json';
 </section>
 
 <style>
-  .dates-section { padding-bottom: 24px; }
-  .timeline {
+  .dates-section { padding-bottom: clamp(32px, 5vw, 56px); }
+  .cards {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px;
   }
-  .timeline li { display: flex; flex-direction: column; gap: 10px; padding-right: 24px; }
-  .track { display: flex; align-items: center; }
-  .dot { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid #fff; box-shadow: 0 0 0 2px var(--navy); flex: none; }
-  .current .dot { background: var(--navy); }
-  .bar { flex: 1; height: 2px; background: var(--lavender-line); }
-  .date { font-family: var(--serif); font-size: 26px; font-weight: 600; color: var(--navy-dark); }
-  .label { color: var(--text-2); font-size: 16px; }
+  .card {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 24px; border-radius: var(--radius);
+    background: var(--soft); border: 1px solid var(--line);
+  }
+  .step {
+    width: 40px; height: 40px; border-radius: 12px; margin-bottom: 18px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #fff; color: var(--navy); font-weight: 800; font-size: 15px;
+    border: 1px solid var(--lavender-line);
+  }
+  .date { font-size: clamp(22px, 2.2vw, 26px); font-weight: 800; color: var(--navy-dark); letter-spacing: -0.02em; }
+  .label { color: var(--text-2); font-size: 15px; font-weight: 500; }
 
-  /* Tablet: 2 per row. Phone: vertical timeline */
+  .current { background: var(--navy-dark); border-color: var(--navy-dark); }
+  .current .step { background: var(--accent); border-color: var(--accent); color: var(--navy-dark); }
+  .current .date { color: #fff; }
+  .current .label { color: var(--on-dark); }
+
   @media (max-width: 900px) {
-    .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; }
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 560px) {
-    .timeline { grid-template-columns: 1fr; row-gap: 0; border-left: 2px solid var(--lavender-line); margin-left: 7px; }
-    .timeline li { padding: 0 0 24px 24px; position: relative; gap: 2px; }
-    .track { position: absolute; left: -9px; top: 8px; }
-    .bar { display: none; }
-    .date { font-size: 22px; }
+  @media (max-width: 480px) {
+    .cards { grid-template-columns: 1fr; gap: 12px; }
+    .card { flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 14px; padding: 18px; }
+    .step { margin-bottom: 0; }
+    .date { flex: 1; font-size: 21px; }
+    .label { flex-basis: 100%; padding-left: 54px; margin-top: -6px; }
   }
 </style>
