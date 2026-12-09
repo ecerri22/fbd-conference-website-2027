@@ -11,6 +11,7 @@ import { getImage } from 'astro:assets';
 import data from '../data/conference.json';
 import { galleryPhoto } from '../lib/editions';
 import { url } from '../lib/url';
+import AbstractEmail from './AbstractEmail.astro';
 const { hero, nextDeadline } = data;
 const cd = hero.countdown;
 
@@ -70,7 +71,7 @@ function countdownText(now: Date) {
       <p class="welcome">{data.welcome}</p>
 
       <div class="hero-actions">
-        <a href={url(hero.primaryButton.href)} class="btn btn-accent">{hero.primaryButton.label}</a>
+        <AbstractEmail />
         <a href={url(hero.secondaryButton.href)} class="btn btn-ghost">{hero.secondaryButton.label}</a>
       </div>
     </div>
@@ -140,7 +141,7 @@ function countdownText(now: Date) {
   }
   .highlight { color: var(--accent); }
   .welcome { margin: 0; font-size: clamp(16px, 1.8vw, 18px); line-height: 1.65; max-width: 580px; }
-  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+  .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; margin-top: 4px; }
 
   /* Collage: 1 tall photo on the left, 2 small stacked on the right */
   .collage {

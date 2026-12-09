@@ -2,6 +2,7 @@
 // The main navigation. Menu labels and links live in src/data/conference.json → "site.menu".
 import data from '../data/conference.json';
 import { url, isCurrent } from '../lib/url';
+import AbstractEmail from './AbstractEmail.astro';
 const { site } = data;
 const current = Astro.url.pathname;
 ---
@@ -27,7 +28,7 @@ const current = Astro.url.pathname;
       {site.menu.map((item) => (
         <a href={url(item.href)} class={isCurrent(current, item.href) ? 'active' : ''}>{item.label}</a>
       ))}
-      <a href={url(site.submitLink)} class="btn btn-white nav-cta">{site.submitLabel}</a>
+      <AbstractEmail layout="stacked" class="nav-abstract" />
     </nav>
   </div>
 </header>
@@ -47,10 +48,10 @@ const current = Astro.url.pathname;
   .brand-name { font-weight: 800; font-size: 17px; color: #fff; letter-spacing: -0.01em; line-height: 1.2; }
 
   .nav { display: flex; align-items: center; gap: 26px; font-weight: 600; font-size: 15px; }
-  .nav a:not(.btn) { color: rgba(255, 255, 255, 0.82); text-decoration: none; padding: 6px 0; }
+  .nav a:not(.btn) { color: rgba(255, 255, 255, 0.82); text-decoration: none; padding: 6px 0; white-space: nowrap; }
   .nav a:not(.btn):hover, .nav a.active { color: #fff; }
   .nav a.active { box-shadow: inset 0 -2px 0 var(--accent); }
-  .nav-cta { min-height: 42px; padding: 9px 20px; font-size: 15px; }
+  .nav-abstract { padding-left: 22px; border-left: 1px solid rgba(255, 255, 255, 0.18); white-space: nowrap; }
 
   .menu-toggle {
     display: none; background: none; border: 0; color: #fff; border-radius: 10px;
@@ -62,7 +63,8 @@ const current = Astro.url.pathname;
   .menu-toggle[aria-expanded='true'] .icon-close { display: block; }
 
   /* Phones & tablets: hamburger menu */
-  @media (max-width: 1060px) {
+  /* (switches earlier than before: the e-mail address in the header needs the room) */
+  @media (max-width: 1240px) {
     .menu-toggle { display: inline-flex; }
     .nav {
       display: none; position: absolute; top: 100%; left: 0; right: 0;
@@ -74,7 +76,7 @@ const current = Astro.url.pathname;
     .nav.open { display: flex; }
     .nav a:not(.btn) { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); font-size: 17px; }
     .nav a.active { box-shadow: none; color: var(--accent); }
-    .nav-cta { margin-top: 18px; min-height: 48px; }
+    .nav-abstract { margin-top: 16px; padding-left: 0; border-left: 0; }
   }
   @media (max-width: 380px) {
     .brand-name { font-size: 15px; }

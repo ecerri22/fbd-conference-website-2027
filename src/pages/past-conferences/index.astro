@@ -20,7 +20,7 @@ const editions = await getEditions();
             <a href={e.url} class="card">
               <div class="cover">
                 {e.cover
-                  ? <Image src={e.cover} alt="" widths={[400, 640, 900]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" format="webp" quality={72} loading={i < 3 ? 'eager' : 'lazy'} />
+                  ? <Image src={e.cover} alt="" style={e.coverStyle} widths={[400, 640, 900]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" format="webp" quality={72} loading={i < 3 ? 'eager' : 'lazy'} />
                   : <span>{t.coverPlaceholder}</span>}
                 <span class="num">{e.data.shortName}</span>
               </div>

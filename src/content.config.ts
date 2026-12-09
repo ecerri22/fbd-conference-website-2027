@@ -26,6 +26,10 @@ const editions = defineCollection({
     // Optional: file name of the cover photo inside src/assets/gallery/<edition>/.
     // Leave empty to use the first photo in that folder.
     cover: z.string().default(''),
+    // Optional framing of the cover in its tile. coverFocus is the point to keep in view,
+    // as "horizontal% vertical%" ("50% 50%" = centre). coverZoom > 1 zooms in on that point.
+    coverFocus: z.string().default('50% 50%'),
+    coverZoom: z.number().min(1).default(1),
     // Link to the book of proceedings (e.g. on Zenodo). The "Download proceedings" button
     // only appears when this is filled in.
     proceedingsUrl: z.string().default(''),

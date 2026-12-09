@@ -20,8 +20,14 @@ export interface Photo {
 export type Edition = CollectionEntry<'editions'> & {
   photos: Photo[];
   cover?: ImageMetadata;
+  coverStyle: string;    // inline CSS that frames the cover (from coverFocus / coverZoom)
   url: string;
 };
+
+function coverStyle({ coverFocus, coverZoom }: { coverFocus: string; coverZoom: number }) {
+  const style = `object-position: ${coverFocus};`;
+  return coverZoom > 1 ? `${style} transform-origin: ${coverFocus}; scale: ${coverZoom};` : style;
+}
 
 /** All photos of one edition, sorted by file name. */
 function photosFor(entry: CollectionEntry<'editions'>): Photo[] {
@@ -49,7 +55,7 @@ export async function getEditions(): Promise<Edition[]> {
     .map((entry) => {
       const photos = photosFor(entry);
       const cover = photos.find((p) => p.file === entry.data.cover) ?? photos[0];
-      return { ...entry, photos, cover: cover?.src, url: url(`/past-conferences/${entry.id}`) };
+      return { ...entry, photos, cover: cover?.src, coverStyle: coverStyle(entry.data), url: url(`/past-conferences/${entry.id}`) };
     });
 }
 

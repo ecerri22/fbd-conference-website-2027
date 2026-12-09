@@ -7,7 +7,9 @@
   "venue": "Faculty of Business and Law, Elbasan",
   "theme": "Sustainable Growth, Digital Innovation and Market Dynamics: Bridging Business and Law",
   "description": "",
-  "cover": "photo15.jpg",
+  "cover": "13th-opening-panel.jpeg",
+  "coverFocus": "48% 56%",
+  "coverZoom": 1.3,
   "proceedingsUrl": "",
   "documents": [
     {
@@ -254,7 +256,9 @@
       "affiliation": "Canadian Institute of Technology, Albania"
     }
   ],
-  "captions": {},
+  "captions": {
+    "13th-opening-panel.jpeg": "Opening session of the 13th International Conference"
+  },
   "specialSession": {
     "title": "Innovation and Sustainable Growth in the Raw Materials Sector",
     "partner": "In collaboration with EIT Raw Materials Albania Regional Innovation Center (RIC)",

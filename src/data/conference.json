@@ -13,8 +13,7 @@
   "site": {
     "name": "FBL International Conference",
     "logoAlt": "Fakulteti i Biznesit dhe i Drejtësisë",
-    "submitLabel": "Submit abstract",
-    "submitLink": "/call-for-papers",
+    "abstractLabel": "Send your abstract to:",
     "menu": [
       { "label": "About", "href": "/about" },
       { "label": "Call for papers", "href": "/call-for-papers" },
@@ -40,7 +39,6 @@
       "today": "Abstracts close today",
       "closed": "Abstract submission is closed"
     },
-    "primaryButton": { "label": "Submit your abstract →", "href": "/call-for-papers" },
     "secondaryButton": { "label": "Explore the tracks", "href": "#tracks" },
     "photoChangeSeconds": [9, 11, 13],
     "photos": [
@@ -100,8 +98,7 @@
 
   "cta": {
     "title": "Ready to present your research?",
-    "text": "Submit your abstract by 31 January 2027. Join us in Elbasan or online.",
-    "button": { "label": "Submit your abstract →", "href": "/call-for-papers" }
+    "text": "Submit your abstract by 31 January 2027. Join us in Elbasan or online."
   },
 
   "pastConferencesPage": {
