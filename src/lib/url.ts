@@ -1,8 +1,8 @@
 // Turns a site path like "/about" or "/images/partners/cit.png" into the real URL,
 // adding the base path the site is served under (astro.config.mjs → "base").
 //
-//   GitHub Pages (now):  url('/about') → '/fbd-conference-website-2027/about'
-//   Custom domain:       url('/about') → '/about'
+//   Under a sub-path:    url('/about') → '/fbd-conference-website-2027/about'
+//   Custom domain (now): url('/about') → '/about'
 //
 // Data files (src/data/*.json, src/content/editions/*.json) always use plain paths starting
 // with "/", so nothing in them has to change when the site moves.
