@@ -21,7 +21,7 @@
       { "label": "References", "text": "APA 7th edition. Every source used must be cited in the text. References are not numbered, Times New Roman 10 pt." },
       { "label": "Review", "text": "Papers are subject to blind peer review. Works with plagiarized content are automatically rejected. Authors are notified of the outcome by email." }
     ],
-    "template": { "label": "Download Paper Template", "file": "/documents/14th/fbl-paper-template.docx" }
+    "template": { "label": "Download Paper Template", "file": "/documents/14th/paper-template-14th.docx" }
   },
 
   "deadlines": {
