@@ -3,6 +3,7 @@
 // Text: src/data/authors.json.
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import AbstractEmail from '../components/AbstractEmail.astro';
 import page from '../data/authors.json';
 import { url } from '../lib/url';
 
@@ -25,6 +26,8 @@ const dl = page.deadlines;
         </div>
         <a href={url(ins.template.file)} class="btn btn-primary" download>{ins.template.label}</a>
       </div>
+
+      <AbstractEmail class="abstract-line" />
 
       <dl class="rules">
         {ins.items.map((r) => (
@@ -92,6 +95,7 @@ const dl = page.deadlines;
   .jump a:hover { background: rgba(255, 255, 255, 0.1); border-color: #fff; }
   section[id] { scroll-margin-top: 16px; }
 
+  .abstract-line { margin-bottom: 20px; }
   .rules { margin: 0; border-top: 1px solid var(--line); }
   .rule {
     display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px;

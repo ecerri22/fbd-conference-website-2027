@@ -3,6 +3,7 @@
 // Text: src/data/call-for-papers.json. Tracks: src/data/conference.json → "tracks" (shared with the homepage).
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import AbstractEmail from '../components/AbstractEmail.astro';
 import page from '../data/call-for-papers.json';
 import data from '../data/conference.json';
 import authors from '../data/authors.json';
@@ -23,6 +24,7 @@ const t = page.topics;
         <span class="eyebrow">{t.eyebrow}</span>
         <p class="welcome">{t.welcome}</p>
         {t.paragraphs.map((p) => <p class="para">{p}</p>)}
+        <AbstractEmail />
       </div>
 
       <ol class="tracks">
