@@ -47,7 +47,7 @@
         "title": "General Information",
         "items": [
           { "label": "Information for Authors", "text": "The Scientific Committee will evaluate and accept the best papers based on the relevance of the topic, the clarity of thought and authenticity. The accepted paper will be published in the Conference Proceeding Book with ISBN. Each accepted paper will be assigned a Digital Object Identifier (DOI) through Zenodo, an open-access research repository supported by CERN and OpenAIRE." },
-          { "label": "Presentation Options", "text": "Presentations can be made in person or virtually through online sessions." },
+          { "label": "Presentation Options", "text": "Presentations can be made in person or online." },
           { "label": "Conference Languages", "text": "English / Italian" }
         ]
       },

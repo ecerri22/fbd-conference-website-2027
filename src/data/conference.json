@@ -67,7 +67,7 @@
   "stats": [
     { "value": "14th", "label": "edition" },
     { "value": "9", "label": "research tracks" },
-    { "value": "Hybrid", "label": "in Elbasan & online" },
+    { "value": "Hybrid", "label": "in person & online" },
     { "value": "6", "label": "partner institutions" }
   ],
 
@@ -99,7 +99,7 @@
 
   "cta": {
     "title": "Ready to present your research?",
-    "text": "Submit your abstract by 31 January 2027. Join us in Elbasan or online.",
+    "text": "Submit your abstract by 31 January 2027. Join us in person or online.",
     "button": { "label": "Call for papers", "href": "/call-for-papers" }
   },
 
