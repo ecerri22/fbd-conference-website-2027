@@ -11,9 +11,10 @@ One folder per edition, named exactly like its file in `src/content/editions/`
 Small documents (agenda, call for papers, paper template) go in `public/documents/<edition>/` and are
 listed in the edition's JSON under `"documents"`, e.g. `{ "label": "Conference agenda", "file": "agenda.pdf" }`.
 
-The book of proceedings is NOT stored in this project (the files are too large). Upload it to Zenodo and
-paste the link into `"proceedingsUrl"` in the edition's JSON: the "Download proceedings" button appears
-only once that field is filled in.
+The book of proceedings goes in `public/documents/<edition>/` as well (e.g. `proceedings-13th-2026.pdf`),
+and its path goes in `"proceedingsUrl"` in the edition's JSON, e.g. `"/documents/13th/proceedings-13th-2026.pdf"`
+(a full link to an outside host such as Zenodo also works). The "Download proceedings" button appears only
+once that field is filled in. Keep each PDF under 100 MB: GitHub refuses larger files.
 
 Homepage photos (hero and "Moments from previous editions") are picked in `src/data/conference.json`
 by their path in this folder, e.g. `"image": "13th/photo14.jpg"`.

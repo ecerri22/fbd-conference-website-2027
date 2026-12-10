@@ -30,7 +30,8 @@ const editions = defineCollection({
     // as "horizontal% vertical%" ("50% 50%" = centre). coverZoom > 1 zooms in on that point.
     coverFocus: z.string().default('50% 50%'),
     coverZoom: z.number().min(1).default(1),
-    // Link to the book of proceedings (e.g. on Zenodo). The "Download proceedings" button
+    // Book of proceedings: a site path like "/documents/13th/proceedings-13th-2026.pdf" (file in
+    // public/documents/<edition>/) or a full outside link. The "Download proceedings" button
     // only appears when this is filled in.
     proceedingsUrl: z.string().default(''),
     // Small files that live in public/documents/<edition>/. Put just the file name here, e.g. "agenda.pdf".

@@ -61,7 +61,7 @@ const ss = e.specialSession;
             <ul>
               {e.proceedingsUrl && (
                 <li>
-                  <a href={e.proceedingsUrl} class="doc doc-main" target="_blank" rel="noopener">
+                  <a href={url(e.proceedingsUrl)} class="doc doc-main" target="_blank" rel="noopener">
                     <span class="doc-icon" aria-hidden="true">PDF</span>
                     <span class="doc-text"><strong>{t.proceedings}</strong><span>{t.proceedingsHint}</span></span>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" /></svg>
